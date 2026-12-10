@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- The address carries the invite token: it is never sent as a referrer (keep this line before any download). -->
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand invite – Vaultrek</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Open your invite to a brand in the Vaultrek iPhone app.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4f5f8">
+  <!-- Served at /invite/<token> (see _redirects): every address starts with "/". -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/legal.css">
+  <style>
+    /* This page is always light (approved mockup): the light tokens of legal.css, whatever the system says. */
+    :root{color-scheme:light;--bg:#f4f5f8;--ink:#111218;--mute:#545966;--line:#d5d8e0;--ghost:#d5d8e0;--surf:#ffffff}
+    [hidden]{display:none !important}
+    .inv{display:flex;flex-direction:column;align-items:center;text-align:center;padding:150px var(--pad) 90px}
+    .inv img{width:96px;height:96px;border-radius:22px;margin-bottom:26px}
+    .inv .state{display:flex;flex-direction:column;align-items:center;width:100%}
+    .inv .state:focus{outline:none} /* focused by script only, so screen readers follow the swap */
+    .inv .k{font:600 13px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:16px}
+    .inv h1{font:900 clamp(30px,4.4vw,60px)/1.02 var(--big);letter-spacing:-.04em;text-wrap:balance;max-width:16ch}
+    .inv .p{margin-top:16px;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:var(--mute);max-width:46ch}
+    .inv .go{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
+    .inv .small{margin-top:22px;font-size:14px;line-height:1.5;color:var(--mute);max-width:40ch}
+    .inv .small a{display:inline-block;padding:12px 0;text-decoration:underline}
+    .box{margin-top:30px;width:min(560px,100%);display:flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left}
+    .box code{flex:1;min-width:0;font:500 14px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+    button.pill{border:0;font-family:inherit;cursor:pointer}
+    .steps{margin-top:26px;text-align:left;max-width:46ch;color:var(--mute);font-size:16px;line-height:1.55;padding-left:22px}
+    .ok{font:600 14px var(--mono);color:var(--ink);margin-top:12px;min-height:1.5em}
+    @media(max-width:700px){.inv{padding-top:110px}.inv .go{flex-direction:column;width:100%}.inv .go .pill{width:100%}.box{flex-direction:column;align-items:stretch}.box .pill{width:100%}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header id="top">
+    <a class="brand" href="/" aria-label="Vaultrek home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M4.75 37.75V16.75A12 12 0 0 1 16.75 4.75H37.75M62.25 4.75H83.25A12 12 0 0 1 95.25 16.75V37.75M95.25 62.25V83.25A12 12 0 0 1 83.25 95.25H62.25M37.75 95.25H16.75A12 12 0 0 1 4.75 83.25V62.25" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path class="mark" d="M27.5 31L50 69L72.5 31" fill="none" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Vaultrek
+    </a>
+    <nav aria-label="Main"><a href="/#story">How it works</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></nav>
+    <a class="pill sm" href="/#download">Download</a>
+  </header>
+
+  <main>
+    <section id="content" tabindex="-1" class="inv">
+      <img src="/apple-touch-icon.png" alt="" width="96" height="96">
+      <p class="k">Brand invite</p>
+      <noscript><p class="p">Turn on JavaScript to open this invite, or copy this page’s address and paste it in Vaultrek under People, “Have an invite link?”.</p></noscript>
+
+      <div class="state" id="valid" hidden>
+        <h1>You’re invited to a brand on Vaultrek</h1>
+        <p class="p">Open the invite in the app to join. It takes a few seconds.</p>
+        <p class="go"><a class="pill lg" id="open">Open in Vaultrek</a><a class="pill lg line" data-store hidden>Get Vaultrek on the App Store</a></p>
+        <p class="small">Already have the app? Tap Open. Link expires in 7 days.</p>
+        <p class="small"><a id="computer" href="#copy">On a computer? Copy the invite link</a></p>
+      </div>
+
+      <div class="state" id="copy" tabindex="-1" hidden>
+        <h1>Open this on your iPhone</h1>
+        <p class="p">Invites open in the Vaultrek app. Copy the link, send it to your iPhone, then paste it in the app.</p>
+        <div class="box"><code id="short"></code><button class="pill sm" id="copy-button" type="button">Copy invite link</button></div>
+        <p class="ok" id="status" role="status"></p>
+        <ol class="steps"><li>Send the link to your iPhone.</li><li>In Vaultrek, open People and tap “Have an invite link?”.</li><li>Paste the link and tap Join brand.</li></ol>
+        <p class="small">Link expires in 7 days.</p>
+      </div>
+
+      <div class="state" id="broken" hidden>
+        <h1>This invite link is incomplete</h1>
+        <p class="p">The link is missing a part, often because an email app cut it short. Ask for a new invite and we’ll send a fresh one.</p>
+        <p class="go"><a class="pill lg" href="/support.html">Ask for a new invite</a><a class="pill lg line" data-store hidden>Get Vaultrek on the App Store</a></p>
+        <p class="small">Tip: tap the Open button in the email, or copy the whole link.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="foot">
+    <div class="ft">
+      <p class="say">Cut straight to the good part.</p>
+      <a class="pill lg" href="/#download">Download</a>
+    </div>
+    <nav class="flinks" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a><a href="/delete-data.html">Delete my data</a><a href="/licenses.html">Credits &amp; licenses</a></nav>
+    <div class="fl"><span>© 2026 Vaultrek</span><span>iPhone only</span></div>
+  </footer>
+
+  <script src="/js/config.js"></script>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var store = String((window.VAULTREK_CONFIG || {}).DOWNLOAD_URL || '');
+    if (/^https:\/\//.test(store)) {
+      [].forEach.call(document.querySelectorAll('a[data-store]'), function (a) { a.href = store; a.hidden = false; });
+    }
+    // 43 = the length of a token made by the server (32 random bytes, base64url): shorter means cut short.
+    var found = /^\/invite\/([A-Za-z0-9_-]{43,})\/?$/.exec(location.pathname);
+    if (!found) { $('broken').hidden = false; return; }
+    var token = found[1];
+    var link = location.origin + '/invite/' + token;
+    $('open').href = 'vaultrek://invite/' + token;
+    $('short').textContent = location.origin + '/invite/' + token.slice(0, 4) + '…' + token.slice(-4);
+
+    function showCopy() { $('valid').hidden = true; $('copy').hidden = false; }
+    // a mouse or trackpad means a computer: the app is not here, so offer the copy
+    if (window.matchMedia('(pointer: fine)').matches) showCopy(); else $('valid').hidden = false;
+    $('computer').addEventListener('click', function (e) { e.preventDefault(); showCopy(); $('copy').focus(); });
+
+    function oldCopy() {
+      var field = document.createElement('textarea');
+      field.value = link;
+      field.setAttribute('readonly', '');
+      document.body.appendChild(field);
+      field.select();
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (err) { /* the message below says what to do */ }
+      field.remove();
+      $('copy-button').focus();
+      say(done);
+    }
+    function say(done) {
+      $('status').textContent = done ? 'Link copied.' : 'Couldn’t copy. Copy the address from your browser’s address bar.';
+    }
+    $('copy-button').addEventListener('click', function () {
+      if (!navigator.clipboard) { oldCopy(); return; }
+      navigator.clipboard.writeText(link).then(function () { say(true); }, oldCopy);
+    });
+  })();
+  </script>
+</body>
+</html>

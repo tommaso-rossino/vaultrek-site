@@ -1,0 +1,9 @@
+{
+  "name": "vaultrek-sito-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-sito": "node scripts/check-sito.mjs",
+    "test": "node --test scripts/check-sito.test.mjs"
+  }
+}

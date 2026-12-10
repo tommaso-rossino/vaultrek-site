@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0f">
+<meta name="robots" content="noindex">
+<title>Vaultrek: cut straight to the good part</title>
+<meta name="description" content="Tell the AI what video you want, get a first cut of your phone clips, then make it yours. An iPhone app for creators. Coming soon.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- T1718: cinematic scroll page from the approved prototype design/sito-cinema/prototipo.html (T1717).
+     Before the first paint: motion on (class "mo") unless the visitor asked for reduced motion, data saving,
+     or a still address (#reduced, #still, #lowpower), or Low Power Mode was detected earlier in this tab (cinema.js). -->
+<script>
+(function () {
+  var still = /(^|[#,])(reduced|still|lowpower)\b/.test(location.hash);
+  try { still = still || matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  try { still = still || !!(navigator.connection && navigator.connection.saveData); } catch (e) {}
+  try { still = still || sessionStorage.getItem('vk-still') === '1'; } catch (e) {}
+  if (!still) document.documentElement.classList.add('mo');
+})();
+</script>
+<link rel="preload" as="image" href="img/1-clip.jpg">
+<link rel="stylesheet" href="cinema.css">
+</head>
+<body>
+<a class="skip" href="#s5">Skip to early access</a>
+<div class="bar" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Vaultrek home">
+    <svg viewBox="0 0 100 80" aria-hidden="true"><g transform="translate(0 -10)"><path d="M13.81 20.50 L41.0 20.50 L41.0 67.47 Z" fill="#cf2a24" stroke="#cf2a24" stroke-width="9" stroke-linejoin="round"/><path d="M86.19 20.50 L59.0 20.50 L59.0 67.47 Z" fill="#cf2a24" stroke="#cf2a24" stroke-width="9" stroke-linejoin="round"/></g></svg>
+    <span>Vaultrek</span>
+  </a>
+  <a class="btn2" href="#s5">Early access</a>
+</header>
+
+<main>
+<!-- Act 1+2: the same phone stays pinned while scenes 1 and 2 go by -->
+<div class="act" id="act">
+  <div class="stage" aria-hidden="true">
+    <div class="glow">
+      <img src="img/1-clip.jpg" alt="" width="590" height="1283"><img src="img/2-chat.jpg" alt="" width="590" height="1283" loading="lazy"><img src="img/3-editor.jpg" alt="" width="590" height="1283" loading="lazy"><img src="img/4-pronto.jpg" alt="" width="590" height="1283" loading="lazy">
+    </div>
+    <div class="phone">
+      <div class="body"></div>
+      <div class="screen">
+        <img src="img/1-clip.jpg" alt="" width="590" height="1283"><img src="img/2-chat.jpg" alt="" width="590" height="1283"><img src="img/3-editor.jpg" alt="" width="590" height="1283"><img src="img/4-pronto.jpg" alt="" width="590" height="1283">
+      </div>
+      <div class="island"></div>
+    </div>
+    <div class="veil"></div>
+  </div>
+
+  <section class="scene s1" id="s1" style="--len:150" data-name="Opening" aria-labelledby="t1">
+    <div class="frame"><div class="inner">
+      <div class="open">
+        <p class="kick">AI video editor for iPhone</p>
+        <h1 class="title" id="t1">Cut straight to the good part.</h1>
+        <p class="sub">Tell the AI what video you want. Get a first cut of your phone clips, then make it yours.</p>
+      </div>
+      <div class="hint" aria-hidden="true"><i></i>Scroll</div>
+    </div></div>
+  </section>
+
+  <section class="scene s2" id="s2" style="--len:420" data-name="The app" aria-label="How it works">
+    <div class="frame"><div class="inner">
+      <div class="shade"></div>
+      <div class="ticks" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      <div class="steps">
+        <div class="step"><img class="shot" src="img/1-clip.jpg" width="590" height="1283" loading="lazy" alt="Select clips screen with two clips chosen"><p class="n">1 / 4</p><h2>Pick your clips.</h2><p>Choose up to 30 videos from your Photos. Nothing to set up.</p></div>
+        <div class="step"><img class="shot" src="img/2-chat.jpg" width="590" height="1283" loading="lazy" alt="Chat screen with the Story style selected"><p class="n">2 / 4</p><h2>Say what you want.</h2><p>Pick a style or describe the video in a few words.</p></div>
+        <div class="step"><img class="shot" src="img/3-editor.jpg" width="590" height="1283" loading="lazy" alt="Editor with preview and timeline"><p class="n">3 / 4</p><h2>Get a first cut.</h2><p>Vaultrek keeps the good parts and puts them in order. Change any cut on the timeline.</p></div>
+        <div class="step"><img class="shot" src="img/4-pronto.jpg" width="590" height="1283" loading="lazy" alt="Your video is ready, with Save to Photos"><p class="n">4 / 4</p><h2>Save it. Post it.</h2><p>Export in 1080p, then save to Photos or share it.</p></div>
+      </div>
+    </div><div class="veil"></div></div>
+  </section>
+</div>
+
+<section class="scene s3 cover" id="s3" style="--len:330" data-name="The idea" aria-label="What Vaultrek does">
+  <div class="frame"><div class="inner">
+    <div class="say">
+      <p class="kick">Why Vaultrek</p>
+      <p class="line-text">You film the moments. Vaultrek finds the good parts, puts them in order and gives you a first cut. Every cut stays yours to change.</p>
+    </div>
+  </div><div class="veil"></div></div>
+</section>
+
+<section class="scene s4 cover" id="s4" style="--len:260" data-name="Privacy" aria-labelledby="t4">
+  <div class="frame"><div class="inner">
+    <div class="layer l1" data-depth="0.18" aria-hidden="true">
+      <div class="tile" style="left:44%;top:8%;width:120px;height:160px"><img src="img/1-clip.jpg" alt="" loading="lazy" style="object-position:20% 22%"></div>
+      <div class="tile" style="left:88%;top:62%;width:110px;height:150px"><img src="img/3-editor.jpg" alt="" loading="lazy" style="object-position:70% 28%"></div>
+      <div class="tile" style="left:6%;top:78%;width:100px;height:130px"><img src="img/1-clip.jpg" alt="" loading="lazy" style="object-position:80% 60%"></div>
+    </div>
+    <div class="layer l2" data-depth="0.42" aria-hidden="true">
+      <div class="tile" style="left:80%;top:14%;width:150px;height:200px"><img src="img/3-editor.jpg" alt="" loading="lazy" style="object-position:40% 25%"></div>
+      <div class="tile" style="left:52%;top:72%;width:140px;height:180px"><img src="img/1-clip.jpg" alt="" loading="lazy" style="object-position:50% 40%"></div>
+    </div>
+    <div class="layer l3" data-depth="0.8" aria-hidden="true">
+      <div class="tile" style="left:64%;top:30%;width:170px;height:230px"><img src="img/4-pronto.jpg" alt="" loading="lazy" style="object-position:15% 55%"></div>
+      <div class="tile" style="left:91%;top:40%;width:150px;height:190px"><img src="img/2-chat.jpg" alt="" loading="lazy" style="object-position:50% 32%"></div>
+    </div>
+    <div class="vaultwrap"><div class="vault" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></svg>
+    </div></div>
+    <div class="shade"></div>
+    <div class="priv">
+      <p class="kick">Privacy</p>
+      <h2 id="t4">Your originals stay on your iPhone.</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span><b>Your original videos never leave your phone.</b></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Auto edit asks first.</b> Say no, and your phone edits on its own.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span><b>No ads.</b> We never sell your data.</span></li>
+      </ul>
+    </div>
+  </div><div class="veil"></div></div>
+</section>
+
+<section class="scene s5 cover" id="s5" style="--len:180" data-name="Early access" aria-labelledby="t5">
+  <div class="frame"><div class="inner">
+    <div class="strip" aria-hidden="true">
+      <img src="img/1-clip.jpg" alt="" loading="lazy"><img src="img/2-chat.jpg" alt="" loading="lazy"><img src="img/3-editor.jpg" alt="" loading="lazy"><img src="img/4-pronto.jpg" alt="" loading="lazy">
+      <img src="img/1-clip.jpg" alt="" loading="lazy"><img src="img/2-chat.jpg" alt="" loading="lazy"><img src="img/3-editor.jpg" alt="" loading="lazy"><img src="img/4-pronto.jpg" alt="" loading="lazy">
+    </div>
+    <div class="lb t" aria-hidden="true"></div><div class="lb b" aria-hidden="true"></div>
+    <div class="end">
+      <h2 id="t5">Your first cut is waiting.</h2>
+      <p class="lead">Be the first to try Vaultrek on your iPhone.</p>
+      <!-- The waiting list form (T1478) is suspended: the button leads to the home download section, which is untouched. -->
+      <a class="cta" href="../#download">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        Get early access</a>
+      <p class="small">iPhone only · coming soon to the App Store</p>
+    </div>
+    <nav class="foot" aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../support.html">Support</a></nav>
+  </div></div>
+</section>
+</main>
+
+<div class="hud" aria-hidden="true"><span><b class="hud-n">01</b> <span class="hud-name">Opening</span></span><span class="hud-tc">00:00:00:00</span></div>
+
+<script src="cinema.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Credits &amp; licenses – Vaultrek</title>
+  <meta name="description" content="The libraries, fonts and photos used on the Vaultrek website, with their authors and licenses.">
+  <link rel="canonical" href="https://[DOMAIN]/licenses.html">
+  <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vaultrek">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://[DOMAIN]/licenses.html">
+  <meta property="og:title" content="Vaultrek credits &amp; licenses">
+  <meta property="og:description" content="The libraries, fonts and photos used on the Vaultrek website, with their authors and licenses.">
+  <meta property="og:image" content="https://[DOMAIN]/og/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vaultrek on an iPhone: the title &quot;Cut straight to the good part&quot; next to the video editor with a timeline.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vaultrek credits &amp; licenses">
+  <meta name="twitter:description" content="The libraries, fonts and photos used on the Vaultrek website, with their authors and licenses.">
+  <meta name="twitter:image" content="https://[DOMAIN]/og/og-home.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/legal.css">
+  <!-- #reduced or #snap in the address = no motion (proof photos); the system setting is handled in the css -->
+  <script>if(/(?:#|,)(?:reduced|snap)\b/.test(location.hash))document.documentElement.classList.add("rm")</script>
+</head>
+<body>
+  <!-- Header and footer are the ones of the home page (index.html), with the links written from this page.
+       The three tables between licenses:start and licenses:end are written by tools/make-licenses.mjs (T1574). -->
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header id="top">
+    <a class="brand" href="index.html" aria-label="Vaultrek home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M4.75 37.75V16.75A12 12 0 0 1 16.75 4.75H37.75M62.25 4.75H83.25A12 12 0 0 1 95.25 16.75V37.75M95.25 62.25V83.25A12 12 0 0 1 83.25 95.25H62.25M37.75 95.25H16.75A12 12 0 0 1 4.75 83.25V62.25" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path class="mark" d="M27.5 31L50 69L72.5 31" fill="none" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Vaultrek
+    </a>
+    <nav aria-label="Main"><a href="index.html#story">How it works</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a></nav>
+    <nav class="lang" aria-label="Language"><b aria-current="true">EN</b><a href="it/" hreflang="it" lang="it" aria-label="Italiano">IT</a><a href="es/" hreflang="es" lang="es" aria-label="Español">ES</a></nav>
+    <a class="pill sm" href="index.html#download">Download</a>
+  </header>
+
+  <main class="credits">
+  <!-- lang-note:start (written by tools/build-lang.py, T1455): one hidden line per language; the script shows the one of the language chosen on the home page and points the Home links to that home page. No redirect. -->
+  <div class="wrap"><p class="langnote" lang="it" hidden style="margin:0 auto 8px;padding:12px 16px;border-radius:var(--radius-sm);background:var(--surface-raised);color:var(--text)">Questa pagina è disponibile solo in inglese. <a href="it/">Torna al sito in italiano</a></p></div>
+  <div class="wrap"><p class="langnote" lang="es" hidden style="margin:0 auto 8px;padding:12px 16px;border-radius:var(--radius-sm);background:var(--surface-raised);color:var(--text)">Esta página solo está disponible en inglés. <a href="es/">Volver al sitio en español</a></p></div>
+  <script>(function(){try{var l=localStorage.getItem("vaultrek-lang");if(!/^(?:it|es)$/.test(l))return;var n=document.querySelector('.langnote[lang="'+l+'"]');if(!n)return;n.hidden=false;[].forEach.call(document.querySelectorAll('a[href="index.html"]'),function(a){a.href=l+"/"})}catch(e){}})()</script>
+  <!-- lang-note:end -->
+    <section id="content" tabindex="-1" class="prose wrap" aria-labelledby="licenses-title">
+      <h1 id="licenses-title">Credits &amp; licenses</h1>
+      <p class="intro">Our website is built with two open libraries, three open fonts and photos from Unsplash. Here is each one, with who made it and the license we use it under.</p>
+
+      <nav class="toc" aria-label="On this page">
+        <ul>
+          <li><a href="#libraries">Code libraries</a></li>
+          <li><a href="#fonts">Fonts</a></li>
+          <li><a href="#photos">Photos</a></li>
+        </ul>
+      </nav>
+
+<!-- licenses:start (written by tools/make-licenses.mjs, T1574): do not edit by hand -->
+<h2 id="libraries">Code libraries</h2>
+<p>These libraries are in the files our site sends to your browser. We serve them from our own site, with their copyright notices kept as they are. Everything else in our code is written by us.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Library</th><th scope="col">Files on this site</th><th scope="col">Copyright</th><th scope="col">License</th></tr></thead>
+<tbody>
+<tr><td><a href="https://gsap.com">GSAP</a> 3.15.1</td><td><code>gsap.min.js</code> <code>ScrollTrigger.min.js</code></td><td>Copyright 2026, GreenSock</td><td><a href="js/vendor/LICENSE-gsap-standard.txt">Standard “No Charge” GSAP License</a></td></tr>
+<tr><td><a href="https://github.com/darkroomengineering/lenis">Lenis</a> 1.3.27</td><td><code>lenis.min.js</code></td><td>Copyright 2024 darkroom.engineering</td><td><a href="js/vendor/LICENSE-lenis.txt">MIT License</a></td></tr>
+</tbody></table></div>
+<p><strong>About GSAP.</strong> GSAP is made by GreenSock, part of Webflow. It is free to use under the Standard “No Charge” GSAP License. We keep the <a href="js/vendor/LICENSE-gsap-standard.txt">full text</a> we rely on next to the code: it is the version effective from 30 April 2025, saved from <a href="https://gsap.com/standard-license/">gsap.com</a> on 19 November 2026. We use the GSAP core and ScrollTrigger only, to animate this page as you scroll. No other GSAP plugin is on this site.</p>
+<h2 id="fonts">Fonts</h2>
+<p>The three typefaces are served from our own site. Each one is licensed under the SIL Open Font License, Version 1.1. The link opens the full license text that comes with the font.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Font</th><th scope="col">File</th><th scope="col">Copyright</th><th scope="col">License</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/Omnibus-Type/ArchivoBlack">Archivo Black</a></td><td><code>archivo-black-latin.woff2</code></td><td>Copyright 2017 The Archivo Black Project Authors</td><td><a href="fonts/OFL-ArchivoBlack.txt">SIL Open Font License 1.1</a></td></tr>
+<tr><td><a href="https://github.com/rsms/inter">Inter</a></td><td><code>inter-latin-var.woff2</code></td><td>Copyright 2020 The Inter Project Authors</td><td><a href="fonts/OFL-Inter.txt">SIL Open Font License 1.1</a></td></tr>
+<tr><td><a href="https://github.com/JetBrains/JetBrainsMono">JetBrains Mono</a></td><td><code>jetbrains-mono-latin-var.woff2</code></td><td>Copyright 2020 The JetBrains Mono Project Authors</td><td><a href="fonts/OFL-JetBrainsMono.txt">SIL Open Font License 1.1</a></td></tr>
+</tbody></table></div>
+<h2 id="photos">Photos</h2>
+<p>The example clips on our home page are cropped, colour-graded copies of 16 photos from Unsplash, used under the <a href="https://unsplash.com/license">Unsplash License</a>. The license does not require credit, but we credit the photographers anyway. We saved a copy of each photo’s license page on 17 November 2026. The other images on this site are made by us, some of them from these photos.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Photo (title on Unsplash)</th><th scope="col">Photographer</th><th scope="col">License</th></tr></thead>
+<tbody>
+<tr><td><a href="https://unsplash.com/photos/a-group-of-people-sitting-on-the-beach-watching-the-sun-set-rRkbu-Q3se8">A group of people sitting on the beach watching the sun set</a></td><td>YUHUI DU</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/woman-in-white-shirt-standing-on-beach-during-sunset-SgX2HE0NpOM">Woman in white shirt standing on beach during sunset</a></td><td>Eirik Skarstein</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/shallow-focus-photography-of-coffee-late-in-mug-on-table-zUNs99PGDg0">Shallow focus photography of coffee late in mug on table</a></td><td>Nathan Dumlao</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/latte-croissant-and-book-on-cafe-table-1k7TnX5GAww">Latte croissant and book on cafe table</a></td><td>Rizky Subagja</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/a-group-of-people-standing-around-a-food-stand-YVJjP2Jf7O0">A group of people standing around a food stand</a></td><td>Johnny Ho</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/person-holding-brown-wooden-rolling-pin-T5VHI-Pj2NQ">Person holding brown wooden rolling pin</a></td><td>Loes Klinker</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/a-couple-of-yellow-trolleys-driving-down-a-street-oiVvB-A7XDM">A couple of yellow trolleys driving down a street</a></td><td>Henry Ren</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/landscape-photography-of-orange-roof-houses-near-body-of-water-hgFX7SydvFk">Landscape photography of orange roof houses near body of water</a></td><td>Tom Byrom</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/people-watching-band-on-the-stage-So6YckShOVA">People watching band on the stage</a></td><td>Tijs van Leur</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/a-car-is-driving-down-a-winding-road-WahbpljEz9c">A car is driving down a winding road</a></td><td>stephanie dawn</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/the-sun-is-setting-over-a-city-street-WVFCPAZQXDE">The sun is setting over a city street</a></td><td>stephanie dawn</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/mountain-ridges-under-warm-sky-ibikgDapcp4">Mountain ridges under warm sky</a></td><td>Sven Pieren</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/landscape-photography-of-mountains-twukN12EN7c">Landscape photography of mountains</a></td><td>simon</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/shallow-focus-photography-of-white-shih-tzu-puppy-running-on-the-grass-qO-PIF84Vxg">Shallow focus photography of white shih tzu puppy running on the grass</a></td><td>Joe Caione</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/dog-jumping-on-lawn-during-daytime-VQJXJ4IaU_o">Dog jumping on lawn during daytime</a></td><td>Ron Fung</td><td>Unsplash License</td></tr>
+<tr><td><a href="https://unsplash.com/photos/dogs-playing-in-a-shallow-water-park-with-people-watching-nPhV6BZt9Ks">Dogs playing in a shallow water park with people watching</a></td><td>Judy Beth Morris</td><td>Unsplash License</td></tr>
+</tbody></table></div>
+<!-- licenses:end -->
+
+      <h2 id="questions">Questions</h2>
+      <p>This page is about the website. If you think something here is wrong or missing credit, please <a href="support.html#contact">contact us</a> and we will fix it.</p>
+    </section>
+  </main>
+
+  <footer id="foot">
+    <div class="ft">
+      <p class="say">Cut straight to the good part.</p>
+      <a class="pill lg" href="index.html#download">Download</a>
+    </div>
+    <nav class="flinks" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="delete-data.html">Delete my data</a><a href="licenses.html" aria-current="page">Credits &amp; licenses</a></nav>
+    <div class="fbig" aria-hidden="true" data-w="VAULTREK"><i class="fblade"></i></div>
+    <div class="fl"><span>© 2026 Vaultrek</span><nav class="lang" aria-label="Language"><b aria-current="true">EN</b><a href="it/" hreflang="it" lang="it" aria-label="Italiano">IT</a><a href="es/" hreflang="es" lang="es" aria-label="Español">ES</a></nav><span>iPhone only</span></div>
+  </footer>
+</body>
+</html>

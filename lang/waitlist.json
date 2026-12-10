@@ -1,0 +1,68 @@
+{
+  "_note": "Texts of the waiting list landing pages (T1479): the pages the confirm and unsubscribe links of the email end on. One entry per page, three languages. Header and footer texts come from lang/texts.json. 'word' is the big cut word (a graphic, the same in every language). 'go' and 'alt' are the two buttons: 'home' = the home page, 'form' = the early access form (#download), 'how' = #story, 'support' = support.html. After any change run: python3 -I sito-web/tools/build-waitlist.py",
+  "kicker": { "en": "Early access", "it": "Accesso anticipato", "es": "Acceso anticipado" },
+  "pages": {
+    "confirmed": {
+      "word": "IN",
+      "go": "home",
+      "alt": "how",
+      "h1": { "en": "You’re on the list.", "it": "Sei in lista.", "es": "Ya estás en la lista." },
+      "p": {
+        "en": "Your email is confirmed. We’ll email you once, when Vaultrek is on the App Store.",
+        "it": "La tua email è confermata. Ti scriviamo una volta sola, quando Vaultrek è sull’App Store.",
+        "es": "Tu correo está confirmado. Te escribiremos una sola vez, cuando Vaultrek esté en el App Store."
+      }
+    },
+    "already-confirmed": {
+      "word": "IN",
+      "go": "home",
+      "alt": "how",
+      "h1": { "en": "You’re already on the list.", "it": "Sei già in lista.", "es": "Ya estabas en la lista." },
+      "p": {
+        "en": "This email was confirmed before. Nothing else to do: we’ll email you when Vaultrek is on the App Store.",
+        "it": "Questa email era già confermata. Non devi fare altro: ti scriviamo quando Vaultrek è sull’App Store.",
+        "es": "Este correo ya estaba confirmado. No tienes que hacer nada más: te escribiremos cuando Vaultrek esté en el App Store."
+      }
+    },
+    "link-expired": {
+      "word": "CUT",
+      "go": "form",
+      "alt": "support",
+      "h1": { "en": "This link expired.", "it": "Questo link è scaduto.", "es": "Este enlace ha caducado." },
+      "p": {
+        "en": "Confirmation links work for 7 days, and only the newest one counts. Enter your email again and we’ll send you a fresh one.",
+        "it": "I link di conferma valgono 7 giorni e conta solo l’ultimo. Inserisci di nuovo la tua email e te ne mandiamo uno nuovo.",
+        "es": "Los enlaces de confirmación duran 7 días y solo vale el más reciente. Vuelve a escribir tu correo y te enviamos uno nuevo."
+      }
+    },
+    "unsubscribed": {
+      "word": "OUT",
+      "go": "home",
+      "alt": "form",
+      "h1": { "en": "You’ve been removed.", "it": "Ti abbiamo tolto dalla lista.", "es": "Te hemos quitado de la lista." },
+      "p": {
+        "en": "We won’t email you about early access any more. Changed your mind? You can join again any time.",
+        "it": "Non ti scriveremo più per l’accesso anticipato. Hai cambiato idea? Puoi iscriverti di nuovo quando vuoi.",
+        "es": "No te escribiremos más sobre el acceso anticipado. ¿Has cambiado de idea? Puedes volver a apuntarte cuando quieras."
+      }
+    },
+    "unsubscribe-failed": {
+      "word": "CUT",
+      "go": "support",
+      "alt": "home",
+      "h1": { "en": "We couldn’t remove you.", "it": "Non siamo riusciti a toglierti.", "es": "No hemos podido quitarte." },
+      "p": {
+        "en": "This link is incomplete. Open the unsubscribe link from the latest email again, or write to support and we’ll take you off the list.",
+        "it": "Questo link è incompleto. Apri di nuovo il link di disiscrizione dall’ultima email, oppure scrivi all’assistenza e ti togliamo noi dalla lista.",
+        "es": "Este enlace está incompleto. Abre otra vez el enlace de baja del último correo o escribe a soporte y te quitamos de la lista."
+      }
+    }
+  },
+  "buttons": {
+    "home": { "en": "Back to home", "it": "Torna alla home", "es": "Volver al inicio" },
+    "how": { "en": "How it works", "it": "Come funziona", "es": "Cómo funciona" },
+    "support": { "en": "Contact support", "it": "Contatta l’assistenza", "es": "Contactar con soporte" },
+    "form:link-expired": { "en": "Get a new one", "it": "Richiedine uno nuovo", "es": "Pedir uno nuevo" },
+    "form:unsubscribed": { "en": "Join again", "it": "Iscriviti di nuovo", "es": "Volver a apuntarme" }
+  }
+}

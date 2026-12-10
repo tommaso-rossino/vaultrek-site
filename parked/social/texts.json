@@ -1,0 +1,92 @@
+{
+  "s.k": {
+    "en": "Publish",
+    "it": "Pubblica",
+    "es": "Publica"
+  },
+  "s.h": {
+    "en": "Post it. Plan it.<br><span class=\"mu\">See how it did.</span>",
+    "it": "Pubblicalo. Programmalo.<br><span class=\"mu\">Guarda com'è andato.</span>",
+    "es": "Publícalo. Prográmalo.<br><span class=\"mu\">Mira cómo te fue.</span>"
+  },
+  "s.1.h": {
+    "en": "Connect your accounts",
+    "it": "Collega i tuoi account",
+    "es": "Conecta tus cuentas"
+  },
+  "s.1.p": {
+    "en": "Instagram, YouTube Shorts and Facebook Pages. You approve access on the social network itself.",
+    "it": "Instagram, YouTube Shorts e Pagine Facebook. L'accesso lo autorizzi tu, sul social stesso.",
+    "es": "Instagram, YouTube Shorts y páginas de Facebook. Tú autorizas el acceso en la propia red social."
+  },
+  "s.2.h": {
+    "en": "Plan the week",
+    "it": "Programma la settimana",
+    "es": "Planifica la semana"
+  },
+  "s.2.p": {
+    "en": "Post now, or schedule it and Vaultrek posts it, even with the app closed. Best time uses your account's own data once there's enough.",
+    "it": "Pubblica subito, oppure programma: Vaultrek lo pubblica anche con l'app chiusa. \"Best time\" usa i dati del tuo account quando ce ne sono abbastanza.",
+    "es": "Publica ya, o prográmalo y Vaultrek lo publica aunque la app esté cerrada. \"Best time\" usa los datos de tu cuenta cuando hay suficientes."
+  },
+  "s.3.h": {
+    "en": "See how it did",
+    "it": "Guarda com'è andato",
+    "es": "Mira cómo te fue"
+  },
+  "s.3.p": {
+    "en": "Views, watch time and likes for each video, refreshed regularly. When a network doesn't share a number, you see Not available, never a made-up 0.",
+    "it": "Visualizzazioni, tempo di visione e like di ogni video, aggiornati con regolarità. Se un social non dà un dato, vedi \"Not available\", mai uno 0 inventato.",
+    "es": "Visualizaciones, tiempo de reproducción y me gusta de cada vídeo, actualizados con regularidad. Si una red no comparte un dato, verás \"Not available\", nunca un 0 inventado."
+  },
+  "s.one": {
+    "en": "<b>Publishing is included in your plan.</b> No second subscription.",
+    "it": "<b>La pubblicazione è inclusa nel tuo abbonamento.</b> Nessun secondo abbonamento.",
+    "es": "<b>Publicar está incluido en tu suscripción.</b> Sin una segunda suscripción."
+  },
+  "s.cap.2": {
+    "en": "Instagram shows Connected. YouTube and Facebook still show Connect.",
+    "it": "Instagram risulta Connected. YouTube e Facebook mostrano ancora Connect.",
+    "es": "Instagram aparece como Connected. YouTube y Facebook siguen mostrando Connect."
+  },
+  "s.cap.3": {
+    "en": "The Plan screen: a week of videos, and the Best time card.",
+    "it": "La schermata Plan: una settimana di video e la scheda Best time.",
+    "es": "La pantalla Plan: una semana de vídeos y la tarjeta Best time."
+  },
+  "s.cap.4": {
+    "en": "How your videos did: views, watch time and likes. Shares: Not available.",
+    "it": "Com'è andato il video: visualizzazioni, tempo di visione e like. Condivisioni: Not available.",
+    "es": "Cómo le fue al vídeo: visualizaciones, tiempo de reproducción y me gusta. Veces compartido: Not available."
+  },
+  "s.net.fb": {
+    "en": "Facebook Pages",
+    "it": "Pagine Facebook",
+    "es": "Páginas de Facebook"
+  },
+  "s.call.2.h": {
+    "en": "Our pick",
+    "it": "Il nostro consiglio",
+    "es": "Nuestra sugerencia"
+  },
+  "s.call.2.p": {
+    "en": "Best time, based on your account",
+    "it": "Best time, dai dati del tuo account",
+    "es": "Best time, según los datos de tu cuenta"
+  },
+  "s.call.3.h": {
+    "en": "No made-up numbers",
+    "it": "Nessun numero inventato",
+    "es": "Ningún número inventado"
+  },
+  "s.call.3.p": {
+    "en": "Not available, not a 0",
+    "it": "Not available, non uno 0",
+    "es": "Not available, no un 0"
+  },
+  "s.ex": {
+    "en": "Example account, for illustration.",
+    "it": "Account di esempio, a scopo illustrativo.",
+    "es": "Cuenta de ejemplo, solo ilustrativa."
+  }
+}

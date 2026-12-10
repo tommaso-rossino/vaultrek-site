@@ -1,0 +1,79 @@
+/* Vaultrek site: pricing, FAQ, DOWNLOAD banner, progress bar (T1450). Values from the prototype
+   design/sito-animato/f-lama/index.html (T1414, T1415). This file is the end state: without JS or with reduced
+   motion the page is complete (numbers at their value, banner at -6 degrees). js/end.js adds the motion.
+   Only transform and opacity change over time. */
+
+/* ---------- scroll progress: 3 px red bar, scaled by js/end.js ---------- */
+.prog{position:fixed;left:0;top:0;right:0;height:3px;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:40;pointer-events:none}
+html.rm .prog{display:none}
+
+/* ---------- pricing and credits: 3 rows ---------- */
+#pricing,#faq{min-height:0}
+/* prototype: min(5vw,64px) with Helvetica; Archivo Black is wider */
+#pricing h2,#faq h2{font:900 min(4.4vw,58px)/1 var(--big);letter-spacing:-.04em}
+#pricing .head{display:flex;align-items:end;justify-content:space-between;gap:40px;flex-wrap:wrap}
+#pricing .head p{max-width:380px;font-size:18px;line-height:1.45;color:var(--mute)}
+.prows{margin-top:64px;border-top:2px solid var(--ink);list-style:none}
+.prow{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(200px,24%) 1fr auto;gap:40px;align-items:center;padding:34px 24px;border-bottom:1px solid var(--line)}
+.prow .n{font:900 104px/.82 var(--big);letter-spacing:-.06em;font-variant-numeric:tabular-nums;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.prow .n small{font-size:.42em;letter-spacing:-.03em;margin-left:.3em}
+.prow h3{font:900 26px/1.1 var(--big);letter-spacing:-.02em}
+.prow p{margin-top:8px;font-size:17px;line-height:1.5;color:var(--mute);max-width:560px}
+.prow .tag{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:right}
+/* hover: a lighter surface fades in and a red line grows under the row */
+.prow::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--surf);opacity:0;transition:opacity .3s}
+.prow::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.6,0,.2,1)}
+@media (hover:hover){.prow:hover::before{opacity:1}.prow:hover .n{transform:translateX(10px)}.prow:hover::after{transform:scaleX(1)}}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:34px;font-size:15px;font-weight:600;color:var(--mute)}
+
+/* ---------- FAQ: native details, the plus turns into a cross ---------- */
+#faq{display:grid;grid-template-columns:minmax(260px,1fr) 1.7fr;gap:60px;padding-top:120px;padding-bottom:140px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;font-size:21px;font-weight:700;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq .pl{position:relative;flex:none;width:18px;height:18px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.faq .pl::before,.faq .pl::after{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--ink)}
+.faq .pl::after{transform:rotate(90deg)}
+.faq details[open] .pl{transform:rotate(45deg)}
+.faq summary span{position:relative;padding-bottom:3px}
+.faq summary span::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
+.faq summary:hover span::after{transform:scaleX(1)}
+.faq .fa p{max-width:640px;padding:0 40px 24px 0;font-size:17px;line-height:1.55;color:var(--mute)}
+.faq .fa a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+html.cc .faq summary{cursor:none}
+
+/* ---------- DOWNLOAD banner: red diagonal band, not pinned, one screen high ---------- */
+#download{height:100vh;min-height:720px;overflow:hidden;--bh:max(240px,32vh)}
+#download .dk{position:absolute;left:var(--pad-sec);top:max(110px,14vh)}
+/* margin-top centres the band on its line, so the transform is the rotation alone (js/end.js scrubs it from -10 to -2) */
+.dband{position:absolute;left:-30vw;width:160vw;top:46%;height:var(--bh);margin-top:calc(var(--bh) / -2);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--red);color:var(--on-red);transform:rotate(-6deg);will-change:transform}
+/* prototype: 15vw (17vw mobile) with Helvetica; Archivo Black is wider */
+.dband .w{font:900 13.4vw/.8 var(--big);letter-spacing:-.05em;white-space:nowrap}
+.dband .w span{display:inline-block;will-change:transform}
+.dband small{margin-top:1.8vw;font:600 14px var(--mono);letter-spacing:.22em;text-transform:uppercase}
+.dcta{position:absolute;left:var(--pad-sec);right:var(--pad-sec);bottom:13vh;display:flex;align-items:center;gap:20px;flex-wrap:wrap;z-index:2}
+.dcta .note{flex-basis:auto}
+.pill.inv{background:var(--ink);color:var(--bg)}
+.pill.inv::before{background:var(--red)}
+.pill.inv:hover,.pill.inv:focus-visible{color:var(--on-red)}
+
+@media (max-width:899px){
+  #pricing h2,#faq h2{font-size:36px}
+  .prows{margin-top:40px}
+  .prow{grid-template-columns:1fr;gap:10px;padding:26px 4px}
+  .prow .n{font-size:72px}
+  .prow .tag{text-align:left;order:-1}
+  .prow h3{font-size:22px}
+  .prow p{font-size:16px}
+  .pfoot .pill{width:100%}
+  #faq{grid-template-columns:1fr;gap:20px;padding-top:80px;padding-bottom:90px}
+  .faq summary{font-size:18px;padding:20px 0}
+  .faq .fa p{padding-right:0;font-size:16px}
+  #download{min-height:640px;--bh:max(170px,24vh)}
+  #download .dk{left:20px;top:110px}
+  .dband .w{font-size:15vw}
+  .dband small{font-size:10px;margin-top:12px}
+  .dcta{left:20px;right:20px;bottom:9vh;gap:14px}
+  .dcta .pill{width:100%}
+}

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaultrek: AI Video Editor for iPhone</title>
+<meta name="description" content="Tell the AI what video you want. Get a first cut of your phone clips, then make it yours on the timeline. iPhone app for creators.">
+<link rel="canonical" href="https://[DOMAIN]/">
+<!-- languages (T1455): /it/ and /es/ are written by tools/build-lang.py from this page and lang/texts.json -->
+<link rel="alternate" hreflang="en" href="https://[DOMAIN]/">
+<link rel="alternate" hreflang="it" href="https://[DOMAIN]/it/">
+<link rel="alternate" hreflang="es" href="https://[DOMAIN]/es/">
+<link rel="alternate" hreflang="x-default" href="https://[DOMAIN]/">
+<meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vaultrek">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://[DOMAIN]/">
+<meta property="og:title" content="Vaultrek: cut straight to the good part">
+<meta property="og:description" content="Tell the AI what video you want, get a first cut of your phone clips, then make it yours. An iPhone app for creators. Coming soon.">
+<!-- og image: the hero of this page, made by tools/make-og.py (run it again when the hero texts or the button change) -->
+<meta property="og:image" content="https://[DOMAIN]/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vaultrek: Cut straight to the good part, over misty mountain ridges at sunset.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vaultrek: cut straight to the good part">
+<meta name="twitter:description" content="Tell the AI what video you want, get a first cut of your phone clips, then make it yours. An iPhone app for creators. Coming soon.">
+<meta name="twitter:image" content="https://[DOMAIN]/og/og-home.png">
+<meta name="twitter:image:alt" content="Vaultrek: Cut straight to the good part, over misty mountain ridges at sunset.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="manifest" href="site.webmanifest">
+<!-- preload: only the font of the title and the first photo of the phone (T1451) -->
+<link rel="preload" href="fonts/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/clip/g01.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/ai.css">
+<link rel="stylesheet" href="css/giorno.css">
+<link rel="stylesheet" href="css/story.css">
+<link rel="stylesheet" href="css/end.css">
+<link rel="stylesheet" href="css/girato.css">
+<link rel="stylesheet" href="css/cine.css">
+<!-- hides the hero until the intro has set its start state; without JS nothing is hidden -->
+<script>(function(d,h){if(!/(?:#|,)(?:reduced|snap)\b/.test(h)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("pre");setTimeout(function(){d.classList.remove("pre")},3000)}})(document.documentElement,location.hash)</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header id="top">
+  <a class="brand" href="#hero" aria-label="Vaultrek home" data-i18n-attr="aria-label:brand.label">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M4.75 37.75V16.75A12 12 0 0 1 16.75 4.75H37.75M62.25 4.75H83.25A12 12 0 0 1 95.25 16.75V37.75M95.25 62.25V83.25A12 12 0 0 1 83.25 95.25H62.25M37.75 95.25H16.75A12 12 0 0 1 4.75 83.25V62.25" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path class="mark" d="M27.5 31L50 69L72.5 31" fill="none" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Vaultrek
+  </a>
+  <nav aria-label="Main" data-i18n-attr="aria-label:nav.label"><a href="#story" data-i18n="nav.how">How it works</a><a href="#pricing" data-i18n="nav.pricing">Pricing</a><a href="#faq" data-i18n="nav.faq">FAQ</a></nav>
+  <nav class="lang" aria-label="Language" data-i18n-attr="aria-label:lang.label"><b aria-current="true">EN</b><a href="it/" hreflang="it" lang="it" aria-label="Italiano">IT</a><a href="es/" hreflang="es" lang="es" aria-label="Español">ES</a></nav>
+  <a class="pill sm" href="#download" data-i18n="header.dl">Download</a>
+</header>
+
+<main id="main" tabindex="-1">
+<!-- Hero (T1447), story and ultra (T1448) are live. Pricing, FAQ, banner and footer: T1450. -->
+<section id="hero" aria-labelledby="hero-h">
+  <div class="stage">
+    <div class="vis" aria-hidden="true">
+      <div class="row r1"><span>VAULTREK</span></div>
+      <div class="row r2"><span>VAULTREK</span></div>
+      <!-- desktop lines: 2 drawn by the intro (i1, i2), 2 drawn by the scroll (s1, s2). pathLength=1, never non-scaling-stroke (breaks WebKit) -->
+      <svg class="lines d" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <line class="i1" pathLength="1" x1="-20" y1="246" x2="1100" y2="202"/>
+        <line class="i2" pathLength="1" x1="1460" y1="668" x2="460" y2="712"/>
+        <line class="scroll s1" pathLength="1" x1="760" y1="842" x2="1460" y2="816"/>
+        <line class="scroll s2" pathLength="1" x1="1460" y1="372" x2="980" y2="392"/>
+      </svg>
+      <svg class="lines m" viewBox="0 0 390 720" preserveAspectRatio="none">
+        <line class="i1" pathLength="1" x1="-10" y1="96" x2="400" y2="74"/>
+        <line class="i2" pathLength="1" x1="400" y1="636" x2="40" y2="656"/>
+        <line class="scroll s1" pathLength="1" x1="-10" y1="330" x2="400" y2="312"/>
+      </svg>
+      <div class="pw">
+        <div class="pin">
+        <div class="phone">
+          <div class="body"></div>
+          <div class="scr">
+            <div class="sb"><span>9:41</span><div class="isl"></div>
+              <svg viewBox="0 0 44 12" fill="currentColor"><path d="M2 8h2v3H2zM6 6h2v5H6zM10 4h2v7h-2zM14 2h2v9h-2z"/><path d="M22 4.6a8 8 0 0 1 10 0l-1.2 1.4a6 6 0 0 0-7.6 0zM24.2 7.2a4.6 4.6 0 0 1 5.6 0L27 10.4z"/><rect x="34.5" y="2.5" width="8" height="7" rx="2" fill="none" stroke="currentColor"/><rect x="36" y="4" width="5" height="4" rx="1"/></svg>
+            </div>
+            <div class="tb">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+              <span class="t">Summer reel</span>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg>
+              <svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="19" cy="12" r=".8"/></svg>
+              <span class="spark"><svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
+              <span class="exp"><svg class="ico" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6h14v-6"/></svg>Export</span>
+            </div>
+            <div class="video" id="video">
+              <div class="bl" id="blur"></div>
+              <div class="fr on"><img alt="" src="img/clip/g01.webp" width="480" height="854" fetchpriority="high"></div>
+              <div class="ov" id="ov">SUMMER 2026</div>
+              <span class="vbtn" style="right:44px"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></span>
+              <span class="vbtn" style="right:10px"><svg class="ico" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+            </div>
+            <div class="row2"><span class="sz"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/></svg>Safe zones</span><span class="fmt">Reel · 9:16</span></div>
+            <div class="trans"><span id="now">0:00.0</span>
+              <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+              <span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
+              <span class="tot" id="tot">0:15.0</span></div>
+            <div class="tl">
+              <div class="mv" id="mv">
+                <div class="ruler" id="ruler"></div>
+                <span class="addov"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 3h13v13"/></svg>Add overlay</span>
+                <div class="strip" id="strip"></div>
+                <div class="txt" id="txt">Aa&nbsp; SUMMER 2026</div>
+              </div>
+              <div class="ph"></div>
+            </div>
+            <div class="hint">Tap a clip to edit it</div>
+            <div class="tabs">
+              <div><svg class="ico" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>Edit</div>
+              <div><svg class="ico" viewBox="0 0 24 24"><path d="M3 18L8 6l5 12M5 14h6M15 12.5a3 3 0 1 1 0 4.5V11v7"/></svg>Text</div>
+              <div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Audio</div>
+              <div><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="10" r="5"/><circle cx="15" cy="10" r="5"/><circle cx="12" cy="15" r="5"/></svg>Look</div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="chip" id="chip"><b id="chipN">01</b><span id="chipT">“Make a 15 s summer reel”</span></div>
+      </div>
+    </div>
+
+    <div class="copy">
+      <p class="kick" data-i18n="hero.kick">AI video editor for iPhone</p>
+      <h1 id="hero-h" data-i18n="hero.title">Cut straight to the <span class="hl"><i class="band"></i><i class="hl-k" aria-hidden="true">good part</i><span class="hl-t">good part</span><i class="blade"></i></span>.</h1>
+      <p class="sub" data-i18n="hero.sub">Tell the AI what video you want. Get a first cut of your phone clips, then make it yours.</p>
+      <div class="cta"><a class="pill lg" href="#download" data-dl data-i18n="dl.soon">Coming soon</a><span class="note" data-soon data-i18n="dl.note">Coming soon to the App Store</span></div>
+    </div>
+
+    <ol class="steps" id="steps" aria-label="How it works" data-i18n-attr="aria-label:nav.how">
+      <li><i></i><em></em><b>01</b><span data-i18n="step.1">Tell the AI what you want</span></li>
+      <li><i></i><em></em><b>02</b><span data-i18n="step.2">Get a first cut to start from</span></li>
+      <li><i></i><em></em><b>03</b><span data-i18n="step.3">Refine it on the timeline</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Scene A "From footage to first cut" (T1556), here as the bridge between the hero and "How it works" (T1554, T1557):
+     no logo and no red button, the 9:16 cut stays to the end. The markup is the end state (calm version);
+     js/girato.js moves it with the scroll: live canvas, webp frames on iPhone, nothing with reduced motion. -->
+<section id="girato" class="g-bridge" aria-labelledby="girato-h">
+  <div class="g-stage">
+    <div class="g-txt">
+      <div class="g-blk" data-w="0,.11"><p class="kick" data-i18n="g.0.k">Your camera roll</p><h3 data-i18n="g.0.h">All that footage.</h3><p data-i18n="g.0.p">Somewhere in there is your reel.</p></div>
+      <div class="g-blk" data-w=".13,.30"><p class="kick" data-i18n="g.1.k">01 · In</p><h3 data-i18n="g.1.h">24 clips in.</h3><p data-i18n="g.1.p">Pick up to 30 clips from your camera roll.</p></div>
+      <div class="g-blk" data-w=".32,.47"><p class="kick" data-i18n="g.2.k">02 · Picked</p><h3 data-i18n="g.2.h">The AI finds the moments.</h3><p data-i18n="g.2.p">Cuts, pace, titles and captions. A first cut, built for you.</p></div>
+      <div class="g-blk" data-w=".49,.63"><p class="kick"><span class="g-tick"></span><span data-i18n="g.3.k">03 · Kept</span></p><h3 data-i18n="g.3.h">7 moments kept.</h3><p data-i18n="g.3.p">The rest stays in your camera roll, untouched.</p></div>
+      <div class="g-blk" data-w=".65,.84"><p class="kick" data-i18n="g.4.k">04 · Cut</p><h3 data-i18n="g.4.h">One 0:30 cut.</h3><p data-i18n="g.4.p">It opens in the editor. Trim, swap, reorder, then export in 9:16.</p></div>
+      <div class="g-blk g-last" data-w=".87,1"><p class="kick" data-i18n="g.e.k">First cut</p><h2 id="girato-h" data-i18n="g.e.h">Footage in. First cut out.</h2>
+        <p data-i18n="g.e.p">Three steps from your clips to a video you can post.</p>
+        <div class="g-row"><a class="g-next" href="#story"><span data-i18n="g.next">See how it works</span> <span aria-hidden="true">↓</span></a></div></div>
+    </div>
+    <div class="g-art" aria-hidden="true">
+      <div class="g-box">
+        <canvas></canvas>
+        <img class="g-still" data-k="cloud" alt="">
+        <img class="g-still" data-k="grid" alt="">
+        <img class="g-still" data-k="kept" alt="">
+        <div class="g-cut">
+          <img class="on" src="img/clip/g01.webp" alt="" width="480" height="854" loading="lazy" decoding="async">
+          <img data-src="img/clip/g02.webp" alt="" width="480" height="854" decoding="async">
+          <img data-src="img/clip/g03.webp" alt="" width="480" height="854" decoding="async">
+          <img data-src="img/clip/g04.webp" alt="" width="480" height="854" decoding="async">
+          <img data-src="img/clip/g05.webp" alt="" width="480" height="854" decoding="async">
+          <img data-src="img/clip/g06.webp" alt="" width="480" height="854" decoding="async">
+          <img data-src="img/clip/g07.webp" alt="" width="480" height="854" decoding="async">
+          <i class="g-bar"><b class="on now"></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
+          <span class="g-cap" data-i18n="g.cap">the <i>good</i> part</span>
+        </div>
+      </div>
+    </div>
+    <p class="g-count"><b>00:30</b><span data-i18n="g.cut" data-i18n-attr="data-a:g.of;data-b:g.cut" data-a="of footage" data-b="your cut">your cut</span></p>
+  </div>
+</section>
+
+<!-- How it works (T1448): 3 steps. With motion the block is pinned and one phone changes screen (js/story.js builds the screens);
+     without JS or with reduced motion the steps sit one under the other. Example numbers: 14 clips, 15.0 s (marketing/sito-lama-testi.md, section 3). -->
+<section id="story" aria-labelledby="story-h">
+  <div class="spin">
+    <h2 id="story-h" class="skip" data-i18n="nav.how">How it works</h2>
+    <div class="stx">
+      <div class="st rv"><div class="stt"><span class="num" aria-hidden="true">01</span><svg class="sl" viewBox="0 0 450 14" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="2" y1="11" x2="448" y2="3"/></svg>
+        <h3 data-i18n="step.1">Tell the AI what you want</h3><p data-i18n="story.1.p">Pick your clips and say in a few words what the video is about. No templates to learn.</p></div></div>
+      <div class="st rv"><div class="stt"><span class="num" aria-hidden="true">02</span><svg class="sl" viewBox="0 0 450 14" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="2" y1="11" x2="448" y2="3"/></svg>
+        <h3 data-i18n="step.2">Get a first cut to start from</h3><p data-i18n="story.2.p">Vaultrek keeps the good parts of your clips, puts them in order and adds a title from your words.</p>
+        <div class="cnt"><div><span class="scount">14</span><small data-i18n="story.in">clips in</small></div><div><span class="scount">15.0</span>&thinsp;s<small data-i18n="story.cut">first cut</small></div></div>
+        <p class="ex" data-i18n="example">Example numbers, for illustration. Your results depend on your clips.</p></div></div>
+      <div class="st rv"><div class="stt"><span class="num" aria-hidden="true">03</span><svg class="sl" viewBox="0 0 450 14" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="2" y1="11" x2="448" y2="3"/></svg>
+        <h3 data-i18n="step.3">Refine it on the timeline</h3><p data-i18n="story.3.p">Trim a clip, move a title, try a look. Every cut stays editable.</p></div></div>
+    </div>
+    <div class="pw2" aria-hidden="true"><div class="phone"><div class="body"></div><div class="scr" id="scr2"></div></div></div>
+    <ol class="sidx" aria-hidden="true">
+      <li><b>01</b><span data-i18n="idx.1">Tell the AI</span><span class="tr"><i></i></span></li>
+      <li><b>02</b><span data-i18n="idx.2">First cut</span><span class="tr"><i></i></span></li>
+      <li><b>03</b><span data-i18n="idx.3">Refine</span><span class="tr"><i></i></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Giant word cut in two by a diagonal blade (T1448). The word is decoration only (aria-hidden): the heading is the kicker (T1421).
+     Filled letters = SVG clipPath of text with one photo inside (h05, ridges), one SVG per half. -->
+<section id="ultra" aria-labelledby="ultra-h">
+  <div class="upin rv">
+    <div class="ug" aria-hidden="true"><span>ULTRA</span></div>
+    <div class="uh top" aria-hidden="true"><svg class="uw"><defs><clipPath id="ucl-a"><text class="ut" x="50%" y="50%" dy=".35em">ULTRA</text></clipPath></defs>
+      <g class="ul" clip-path="url(#ucl-a)"><image class="ui" href="img/ultra/h05-wide.webp" x="-12%" y="0" width="124%" height="100%" preserveAspectRatio="xMidYMid slice"/></g></svg></div>
+    <div class="uh bot" aria-hidden="true"><svg class="uw"><defs><clipPath id="ucl-b"><text class="ut" x="50%" y="50%" dy=".35em">ULTRA</text></clipPath></defs>
+      <g class="ul" clip-path="url(#ucl-b)"><image class="ui" href="img/ultra/h05-wide.webp" x="-12%" y="0" width="124%" height="100%" preserveAspectRatio="xMidYMid slice"/></g></svg></div>
+    <div class="ublade" aria-hidden="true"></div>
+    <h2 id="ultra-h" class="kick ucap" data-i18n="ultra.h">One sentence to a first cut</h2>
+    <p class="ucap2" data-i18n="ultra.p">One sentence in.<br>A first cut out.<small>Then change anything you like on the timeline.</small></p>
+  </div>
+</section>
+
+<section id="ai" aria-labelledby="ai-h">
+  <!-- T1449: the markup is the end state (reduced motion shows it as it is); js/ai.js builds the wall and the row and scrubs the 5 steps -->
+  <div class="apin">
+    <div class="al">
+      <p class="kick">Auto edit</p>
+      <h2 id="ai-h" data-i18n="ai.h">The AI proposes.<br><span class="mu">You stay in charge.</span></h2>
+      <p class="skip" data-i18n="ai.skip">Type what you want and tap Auto edit. In this example the AI picks 8 of 2,148 clips, lines them up as 12 clips and keeps 7 for a 30-second video. You can change every cut. Example numbers, for illustration. Your results depend on your clips.</p>
+      <div class="abar" aria-hidden="true">
+        <div class="afield"><span class="pr">&gt;</span><span class="ty" id="aiTy">make it 30 seconds, fast cuts</span><i class="cc"></i><span class="ph2">Describe your video</span></div>
+        <span class="agoo" id="aiGo"><i class="gl"></i><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Auto edit</span>
+      </div>
+      <p class="ast" id="aiSt" aria-hidden="true" data-i18n="ai.done"><b>Done</b> · you can change every cut</p>
+    </div>
+    <div class="ar" aria-hidden="true">
+      <p class="acnt"><b id="aiN">8</b><span data-i18n="ai.count">of 2,148 clips picked</span></p>
+      <div class="awrap"><div class="awall" id="aiWall"></div><div class="adim" id="aiDim"></div></div>
+      <div class="arow" id="aiRow"><i class="ablade" id="aiBlade"></i></div>
+      <p class="aft" id="aiFt" data-i18n="ai.kept"><b>7 of 12 clips kept · 0:30</b></p>
+      <p class="aex" data-i18n="example">Example numbers, for illustration. Your results depend on your clips.</p>
+    </div>
+  </div>
+</section>
+
+<!-- A day of editing (T1537 + T1538: dark, clips, zoom, three words, the end). Source: design/sito-animato/giorno-di-montaggio/prototipo.html.
+     The markup is the end state: without JS or with reduced motion the five blocks sit one under the other.
+     With motion js/giorno.js adds .live: one sticky screen and one timeline scrubbed by the scroll (positions 0-60 of 100).
+     The phone screen stays in English, like the app. Clips are colour blocks and the reel is a drawn sunset: no video, no photo. -->
+<section id="day" aria-labelledby="day-h">
+  <h2 id="day-h" class="skip" data-i18n="day.h">A day of editing</h2>
+  <!-- T1539: screen readers read this one paragraph (same words as the scenes); the animated texts below are aria-hidden,
+       because GSAP hides them while they are off the scene (opacity, visibility). The last button stays readable. -->
+  <p class="skip" data-i18n="day.skip">7:42 pm. 24 clips from today. Not one edited. Import: pick today's clips. 24 clips. Vaultrek goes through them so you don't have to. Picked: it picks the best moments. The rest stays in your camera roll. Nothing is deleted. Ready: your reel is ready. Cut: pauses out, good moments in. Rhythm: add music, tighten the cuts. Post: add captions, then post. Posted: a day of clips. One reel, tonight.</p>
+  <div class="dstage">
+    <div class="dsc d1" id="dayOne" aria-hidden="true">
+      <p class="dline" id="dayLine" data-i18n="day.line">7:42 pm.<br>24 clips from today.<br><b>Not one edited.</b></p>
+      <p class="kick dhint" id="dayHint" aria-hidden="true" data-i18n="day.scroll">Scroll</p>
+    </div>
+    <div class="dsc d2" aria-hidden="true">
+      <div class="dcap" id="dayCapA"><p class="kick" data-i18n="day.a.k">Import</p><h3 data-i18n="day.a.h">Pick today's clips.</h3><p class="dsub" data-i18n="day.a.p">24 clips. Vaultrek goes through them so you don't have to.</p></div>
+      <div class="dcap" id="dayCapB"><p class="kick" data-i18n="day.b.k">Picked</p><h3 data-i18n="day.b.h">It picks the best moments.</h3><p class="dsub" data-i18n="day.b.p">The rest stays in your camera roll. Nothing is deleted.</p></div>
+      <div class="dphone" id="dayPhone" aria-hidden="true">
+        <i class="disl"></i>
+        <div class="dscr">
+          <div class="dsb"><span>7:42</span><i></i></div>
+          <div class="dhead"><b>Today</b><span><em id="dayN">24</em> clips</span></div>
+          <div class="dwell"><div class="dcol"><div class="dclip" style="--g:var(--g1)"><span>IMG_4127</span><span>0:14</span><i class="ddim"></i></div><div class="dclip pk" style="--g:var(--g2)"><span>IMG_4134</span><span>0:41</span><i class="ddim"></i><i class="dok"></i></div><div class="dclip" style="--g:var(--g3)"><span>IMG_4141</span><span>0:08</span><i class="ddim"></i></div><div class="dclip" style="--g:var(--g4)"><span>IMG_4148</span><span>1:02</span><i class="ddim"></i></div><div class="dclip pk" style="--g:var(--g5)"><span>IMG_4155</span><span>0:19</span><i class="ddim"></i><i class="dok"></i></div><div class="dclip" style="--g:var(--g6)"><span>IMG_4162</span><span>0:27</span><i class="ddim"></i></div><div class="dclip pk" style="--g:var(--g7)"><span>IMG_4169</span><span>0:11</span><i class="ddim"></i><i class="dok"></i></div><div class="dclip" style="--g:var(--g8)"><span>IMG_4176</span><span>0:36</span><i class="ddim"></i></div><div class="dclip" style="--g:var(--g9)"><span>IMG_4183</span><span>0:09</span><i class="ddim"></i></div><div class="dclip pk" style="--g:var(--g10)"><span>IMG_4190</span><span>0:22</span><i class="ddim"></i><i class="dok"></i></div><div class="dclip" style="--g:var(--g11)"><span>IMG_4197</span><span>0:51</span><i class="ddim"></i></div><div class="dclip" style="--g:var(--g12)"><span>IMG_4204</span><span>0:16</span><i class="ddim"></i></div></div></div>
+          <div class="dtl"><i style="--g:var(--g2)"></i><i style="--g:var(--g5)"></i><i style="--g:var(--g7)"></i><i style="--g:var(--g10)"></i><b class="dplay"></b></div>
+          <div class="dreel in"><div class="dart"></div><span class="dchip">REEL</span><span class="dtime">0:30</span><p>golden hour, no filter</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="dsc d3" aria-hidden="true">
+      <div class="dcap" id="dayCapC"><p class="kick" data-i18n="day.c.k">Ready</p><h3 data-i18n="day.c.h">Your reel is ready.</h3></div>
+      <div class="dreel" id="dayReel" aria-hidden="true"><div class="dart"></div><span class="dchip">REEL</span><span class="dtime">0:30</span></div>
+    </div>
+    <!-- T1538: scenes 4 and 5. The shade, the flying blocks, the blade, the bars and the ticks show only with motion. -->
+    <div class="dshade" id="dayShade" aria-hidden="true"></div>
+    <div class="dfly" aria-hidden="true"><i style="--x:6%;--w:22vmin;--g:var(--g2);top:110vh"></i><i style="--x:72%;--w:18vmin;--g:var(--g4);top:132vh"></i><i style="--x:38%;--w:14vmin;--g:var(--g6);top:154vh"></i><i style="--x:84%;--w:24vmin;--g:var(--g8);top:176vh"></i><i style="--x:16%;--w:16vmin;--g:var(--g10);top:198vh"></i><i style="--x:58%;--w:20vmin;--g:var(--g12);top:220vh"></i></div>
+    <div class="dsc d4" aria-hidden="true">
+      <div class="dword" id="dayW1"><span class="dcut"><span class="dhi" data-i18n="day.w1">CUT<i>.</i></span><span class="dlo" aria-hidden="true" data-i18n="day.w1">CUT<i>.</i></span></span><b class="dblade"></b></div>
+      <p class="dws" id="dayS1" data-i18n="day.s1">Pauses out. Good moments in.</p>
+      <div class="dbeats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="dword" id="dayW2" data-i18n="day.w2">RHYTHM<i>.</i></div>
+      <p class="dws" id="dayS2" data-i18n="day.s2">Add music. Tighten the cuts.</p>
+      <div class="dchips" aria-hidden="true"><span><b>✓</b> Reel</span><span><b>✓</b> Story</span><span><b>✓</b> Shorts</span></div>
+      <div class="dword" id="dayW3" data-i18n="day.w3">POST<i>.</i></div>
+      <p class="dws" id="dayS3" data-i18n="day.s3">Add captions, then post.</p>
+    </div>
+    <!-- The button does what every main button does (js/end.js + js/config.js): the #download banner now, the App Store at launch. -->
+    <div class="dsc d5" id="dayEnd">
+      <p class="kick" aria-hidden="true" data-i18n="day.e.k">Posted</p>
+      <h3 class="dfin" aria-hidden="true" data-i18n="day.e.h">A day of clips.<br>One reel, <b>tonight.</b></h3>
+      <span class="dgo" id="dayGo"><a class="pill lg dbtn" href="#download" data-dl data-i18n="day.e.btn">Get early access</a></span>
+      <p class="dsmall" aria-hidden="true" data-i18n="day.e.small">iPhone only · coming soon to the App Store</p>
+    </div>
+  </div>
+</section>
+
+<!-- Cinematic chapter (T1567): a frame sequence on a canvas, pinned for 100svh and driven by the scroll (js/scroll-sequence.js,
+     glue in js/cine.js). The percentage in the preloader is bytes received / bytes expected from img/seq/manifest.json.
+     The photo inside is the still version: no JS, reduced motion and the moment before the first draw. -->
+<section id="cine" class="cine" data-i18n-attr="aria-label:cine.label" aria-label="Cinematic chapter">
+  <div class="cine-pin">
+    <img class="cine-still" src="img/clip/g08.webp" alt="" width="480" height="854" loading="lazy" decoding="async">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cine-load" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-attr="aria-label:cine.loading" aria-label="Loading"><b>0%</b><progress max="100" value="0" aria-hidden="true"></progress></div>
+  </div>
+</section>
+
+<!-- Pricing and credits in 3 rows (T1450). Texts: marketing/sito-lama-testi.md (T1421): no currency amounts, no plan names.
+     T1637 (09/12/2026): editing by hand and exporting are free, the AI is part of the plans; the trial is an AI trial
+     (7 days, 4 AI videos from app pricing.ts). 30% rollover unchanged. Read the numbers again with release before launch.
+     The numbers in the markup are the final values; js/end.js counts them up when the rows come in. -->
+<section id="pricing" class="sec" aria-labelledby="pricing-h">
+  <div class="head en"><div><p class="kick" data-i18n="nav.pricing">Pricing</p><h2 id="pricing-h">Free to edit, free to export.</h2></div>
+    <p>Editing by hand and exporting are free, with no export limit. The AI comes with a plan: you start with a 7-day free trial that includes up to 4 AI videos.</p></div>
+  <ol class="prows">
+    <li class="prow en"><div class="n">Free</div>
+      <div><h3>Editing and export</h3><p>Trim, split, add text, music and filters, then export in 9:16, 1:1 or 16:9. No export limit.</p></div><span class="tag">Free</span></li>
+    <li class="prow en"><div class="n">AI</div>
+      <div><h3>What's in the AI trial</h3><p>Auto edit, AI montage and the chat that edits, with up to 4 AI videos in 7 days.</p></div><span class="tag">Trial</span></li>
+    <li class="prow en"><div class="n">Plans</div>
+      <div><h3>Monthly or yearly</h3><p>Each plan includes AI videos every month. Monthly: [PRICE – decide Tommaso]. Yearly: [PRICE – decide Tommaso].</p></div><span class="tag">Subscription</span></li>
+  </ol>
+  <div class="pfoot en"><span>The price for your country is shown in the app before you pay.</span><a class="pill lg" href="#download" data-dl data-i18n="day.e.btn">Get early access</a></div>
+</section>
+
+<!-- FAQ (T1450): native details, so keyboard and VoiceOver work without JS. Texts: T1421. -->
+<section id="faq" class="sec" aria-labelledby="faq-h">
+  <div class="en"><p class="kick">FAQ</p><h2 id="faq-h" data-i18n="faq.h">Questions</h2></div>
+  <div class="faq en">
+    <details open><summary><span data-i18n="faq.1.q">Is Vaultrek free?</span><i class="pl" aria-hidden="true"></i></summary>
+      <div class="fa"><p data-i18n="faq.1.a">Yes. Editing by hand and exporting are free, with no export limit. The AI comes with a plan: you start with a 7-day free trial that includes up to 4 AI videos, and the plans and prices are shown in the app before you pay.</p></div></details>
+    <details><summary><span data-i18n="faq.2.q">How do credits work?</span><i class="pl" aria-hidden="true"></i></summary>
+      <div class="fa"><p data-i18n="faq.2.a">Your plan gives you a number of AI videos every month, and a few unused ones carry over for one month. Tap your plan in Settings to see how many are left and when they reset, or tap Buy a pack if you need more.</p></div></details>
+    <details><summary><span data-i18n="faq.3.q">Which video formats can I export?</span><i class="pl" aria-hidden="true"></i></summary>
+      <div class="fa"><p data-i18n="faq.3.a">Vaultrek exports an MP4 video in 9:16 for TikTok, Reels and Shorts, or in 1:1 or 16:9, at 720p or 1080p. Save it to Photos or share it to any app.</p></div></details>
+    <details><summary><span data-i18n="faq.4.q">How do I delete my data?</span><i class="pl" aria-hidden="true"></i></summary>
+      <div class="fa"><p data-i18n="faq.4.a">Open Settings, tap Manage account, then Delete account and confirm. The data we keep for your account on our server is deleted too. No app? Follow the steps on the <a href="delete-data.html">Delete my data</a> page.</p></div></details>
+    <details><summary><span>How much does it cost?</span><i class="pl" aria-hidden="true"></i></summary>
+      <div class="fa"><p>Vaultrek is free to edit and export, with no export limit. The AI comes with a plan: after a 7-day free trial with up to 4 AI videos, you pick a plan: [PRICE – decide Tommaso]. The price for your country is shown in the app before you pay. Want a heads-up when it's out? Tap <strong>Get early access</strong>.</p></div></details>
+    <details><summary><span>Do my videos leave my phone?</span><i class="pl" aria-hidden="true"></i></summary>
+      <div class="fa"><p>Your originals stay on your phone. Auto edit asks first, then sends only a smaller copy of your clips. Choose Edit on this phone and nothing is sent. Details are in the Privacy Policy.</p></div></details>
+    <details><summary><span>Is there an Android app?</span><i class="pl" aria-hidden="true"></i></summary>
+      <div class="fa"><p>Vaultrek is iOS first, and today it is for iPhone only. Tap <strong>Get early access</strong> and we'll write when it's on the App Store.</p></div></details>
+  </div>
+</section>
+
+<!-- Launch calendar (T82/B17, texts T79 marketing/sito-sezioni-mancanti.md 2.2). Dates are placeholders: data-todo marks each one to fill in. -->
+<section id="calendar" aria-labelledby="cal-h">
+  <p class="kick" data-i18n="cal.kick">Launch calendar</p>
+  <h2 id="cal-h" data-i18n="cal.h">Three steps. We'll tell you at each one.</h2>
+  <ol class="cal">
+    <li><h3 data-i18n="cal.1.h">Early access list</h3><p data-i18n="cal.1.p">Join with your email. We write when each step opens.</p><p class="cal-d" data-todo data-i18n="cal.date">[DATE – Tommaso decides]</p></li>
+    <li><h3 data-i18n="cal.2.h">TestFlight</h3><p data-i18n="cal.2.p">Try the app early and tell us what to fix.</p><p class="cal-d" data-todo data-i18n="cal.date">[DATE – Tommaso decides]</p></li>
+    <li><h3 data-i18n="cal.3.h">App Store</h3><p data-i18n="cal.3.p">Vaultrek goes live for iPhone.</p><p class="cal-d" data-todo data-i18n="cal.date">[DATE – Tommaso decides]</p></li>
+  </ol>
+  <a class="pill lg" href="#download" data-dl data-i18n="day.e.btn">Get early access</a>
+</section>
+
+<!-- DOWNLOAD banner (T1450): red diagonal band, not pinned. The button and the note stand still.
+     Until js/config.js has DOWNLOAD_URL the button says "Coming soon" and points here; with the link it opens the App Store. -->
+<section id="download" aria-labelledby="dl-h">
+  <p class="kick dk" data-i18n="dl.kick">Ready when you are</p>
+  <div class="dband" id="band"><h2 id="dl-h" class="w"><span id="bandW" data-i18n="dl.word">DOWNLOAD</span></h2><small data-i18n="dl.small">Vaultrek · AI video editor for iPhone</small></div>
+  <div class="dcta"><a class="pill lg inv" href="#download" data-dl data-i18n="dl.soon">Coming soon</a><span class="note"><span data-soon><span data-i18n="dl.note">Coming soon to the App Store</span> · </span><span data-i18n="only">iPhone only</span></span></div>
+</section>
+</main>
+
+<footer id="foot">
+  <div class="ft">
+    <p class="say" data-i18n="foot.say">Cut straight to the good part.</p>
+    <a class="pill lg" href="#download" data-dl data-i18n="dl.soon">Coming soon</a>
+  </div>
+  <div class="follow"><span class="fk" data-i18n="follow.k">Follow</span>
+    <!-- No link until Tommaso gives the handle (T79 2.1): placeholders are plain text, marked data-todo. -->
+    <span data-todo>TikTok [handle]</span><span data-todo>Instagram [handle]</span><span data-todo>YouTube [handle]</span><span data-todo>X [handle]</span></div>
+  <nav class="flinks" aria-label="Legal" data-i18n-attr="aria-label:foot.legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html" data-i18n="foot.support">Support</a><a href="delete-data.html" data-i18n="foot.delete">Delete my data</a><a href="licenses.html" data-i18n="foot.licenses">Credits &amp; licenses</a></nav>
+  <div class="fbig" aria-hidden="true" data-w="VAULTREK"><i class="fblade"></i></div>
+  <div class="fl"><span>© 2026 Vaultrek</span><nav class="lang" aria-label="Language" data-i18n-attr="aria-label:lang.label"><b aria-current="true">EN</b><a href="it/" hreflang="it" lang="it" aria-label="Italiano">IT</a><a href="es/" hreflang="es" lang="es" aria-label="Español">ES</a></nav><span><span data-i18n="only">iPhone only</span><span data-soon> · <span data-i18n="dl.note">Coming soon to the App Store</span></span></span></div>
+</footer>
+
+<div class="prog" aria-hidden="true"></div><div class="cur" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div>
+<!-- texts used by the scripts, in the language of this page: written by tools/build-lang.py from lang/texts.json -->
+<script type="application/json" id="i18n">{"chip2": "First cut ready · 14 clips", "chip3": "Clip 6 trimmed · 0.4 s", "dl": "Download Vaultrek", "fast": "Fast cuts · ", "lined": "12 clips lined up · 0:58", "picked": "\u003cb>8 picked\u003c/b> · 0:58 of clips", "picking": "Picking from 2,148 clips…", "row": "12 clips · 0:58", "trimming": "Trimming to 0:30…", "typing": "Typing…"}</script>
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/hero.js" defer></script>
+<script data-chunk="near" data-src="js/vendor/ScrollTrigger.min.js"></script>
+<script data-chunk="near" data-src="js/story.js"></script>
+<script data-chunk="near" data-src="js/end.js"></script>
+<script data-chunk="near" data-src="js/girato.js"></script>
+<script data-chunk="far" data-src="js/ai.js"></script>
+<script data-chunk="far" data-src="js/giorno.js"></script>
+<script data-chunk="far" data-src="js/scroll-sequence.js"></script>
+<script data-chunk="far" data-src="js/cine.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+# Cloudflare Pages headers (T1451). Copied to dist/ by tools/pack.py. Not used by the local preview.
+
+# Every file: no MIME sniffing, short referrer, never inside a frame of another site.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+# Files with a hash in the address (css, js, fonts, photos): they never change, a new version gets a new address.
+/v/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Link preview picture and icons: same address for ever, so only one day.
+/og/*
+  Cache-Control: public, max-age=86400
+/favicon.svg
+  Cache-Control: public, max-age=86400
+/favicon-48.png
+  Cache-Control: public, max-age=86400
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400
+
+# Universal Links (T1352): Apple fetches this file with no redirect and wants JSON. A short cache so a new Team ID shows up fast.
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+  Cache-Control: public, max-age=300
+
+# Waiting list landing pages (T1479): reached only from an email, never in search engines (the pages say it too).
+/confirmed*
+  X-Robots-Tag: noindex
+/it/confirmed*
+  X-Robots-Tag: noindex
+/es/confirmed*
+  X-Robots-Tag: noindex
+/already-confirmed*
+  X-Robots-Tag: noindex
+/it/already-confirmed*
+  X-Robots-Tag: noindex
+/es/already-confirmed*
+  X-Robots-Tag: noindex
+/link-expired*
+  X-Robots-Tag: noindex
+/it/link-expired*
+  X-Robots-Tag: noindex
+/es/link-expired*
+  X-Robots-Tag: noindex
+/unsubscribed*
+  X-Robots-Tag: noindex
+/it/unsubscribed*
+  X-Robots-Tag: noindex
+/es/unsubscribed*
+  X-Robots-Tag: noindex
+/unsubscribe-failed*
+  X-Robots-Tag: noindex
+/it/unsubscribe-failed*
+  X-Robots-Tag: noindex
+/es/unsubscribe-failed*
+  X-Robots-Tag: noindex
+
+# Preview addresses (*.pages.dev) must stay out of search engines.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

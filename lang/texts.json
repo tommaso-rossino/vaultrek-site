@@ -1,0 +1,297 @@
+{
+  "_note": "The one file with every text of the home page in the three languages (T1455). Values are HTML (inner text of the element with the same data-i18n key in index.html); keys used in attributes and the js.* keys are plain text. [[...]] in hero.title is the highlighted part. The 'en' values must match index.html: tools/build-lang.py stops if they differ. After any change run: python3 -I sito-web/tools/build-lang.py",
+  "languages": {
+    "en": {"path": "", "locale": "en_US", "name": "English", "og": "og/og-home.png"},
+    "it": {"path": "it/", "locale": "it_IT", "name": "Italiano", "og": "og/og-home-it.png"},
+    "es": {"path": "es/", "locale": "es_ES", "name": "Español", "og": "og/og-home-es.png"}
+  },
+  "texts": {
+    "meta.title": {
+      "en": "Vaultrek: AI Video Editor for iPhone",
+      "it": "Vaultrek: editor video con AI per iPhone",
+      "es": "Vaultrek: editor de video con IA para iPhone"
+    },
+    "meta.desc": {
+      "en": "Tell the AI what video you want. Get a first cut of your phone clips, then make it yours on the timeline. iPhone app for creators.",
+      "it": "Dillo all'AI che video vuoi. Ottieni un primo montaggio delle clip del telefono, poi rendilo tuo sulla timeline. App per iPhone per creator.",
+      "es": "Dile a la IA qué video quieres. Obtén un primer corte de los clips de tu teléfono y hazlo tuyo en la línea de tiempo. App para iPhone para creadores."
+    },
+    "og.title": {
+      "en": "Vaultrek: cut straight to the good part",
+      "it": "Vaultrek: vai dritto al meglio",
+      "es": "Vaultrek: ve directo a la mejor parte"
+    },
+    "og.desc": {
+      "en": "Tell the AI what video you want, get a first cut of your phone clips, then make it yours. An iPhone app for creators. Coming soon.",
+      "it": "Dillo all'AI che video vuoi, ottieni un primo montaggio delle clip del telefono, poi rendilo tuo. Un'app per iPhone per creator. In arrivo.",
+      "es": "Dile a la IA qué video quieres, obtén un primer corte de los clips de tu teléfono y hazlo tuyo. Una app para iPhone para creadores. Próximamente."
+    },
+    "og.alt": {
+      "en": "Vaultrek: Cut straight to the good part, over misty mountain ridges at sunset.",
+      "it": "Vaultrek: Vai dritto al meglio, su creste di montagne nella nebbia al tramonto.",
+      "es": "Vaultrek: Ve directo a la mejor parte, sobre crestas de montañas entre la niebla al atardecer."
+    },
+    "skip": {"en": "Skip to content", "it": "Vai al contenuto", "es": "Saltar al contenido"},
+    "brand.label": {"en": "Vaultrek home", "it": "Vaultrek, pagina iniziale", "es": "Vaultrek, inicio"},
+    "nav.label": {"en": "Main", "it": "Principale", "es": "Principal"},
+    "cine.label": {"en": "Cinematic chapter", "it": "Capitolo cinematografico", "es": "Capítulo cinematográfico"},
+    "cine.loading": {"en": "Loading", "it": "Caricamento", "es": "Cargando"},
+    "nav.how": {"en": "How it works", "it": "Come funziona", "es": "Cómo funciona"},
+    "nav.pricing": {"en": "Pricing", "it": "Prezzi", "es": "Precios"},
+    "nav.faq": {"en": "FAQ", "it": "Domande", "es": "Preguntas"},
+    "lang.label": {"en": "Language", "it": "Lingua", "es": "Idioma"},
+    "header.dl": {"en": "Download", "it": "Scarica", "es": "Descargar"},
+
+    "hero.kick": {
+      "en": "AI video editor for iPhone",
+      "it": "Editor video con AI per iPhone",
+      "es": "Editor de video con IA para iPhone"
+    },
+    "hero.title": {
+      "en": "Cut straight to the [[good part]].",
+      "it": "Vai dritto al [[meglio]].",
+      "es": "Ve directo a&nbsp;la [[mejor parte]]."
+    },
+    "hero.sub": {
+      "en": "Tell the AI what video you want. Get a first cut of your phone clips, then make it yours.",
+      "it": "Dillo all'AI che video vuoi. Ottieni un primo montaggio delle clip del telefono, poi rendilo tuo.",
+      "es": "Dile a la IA qué video quieres. Obtén un primer corte de los clips de tu teléfono y hazlo tuyo."
+    },
+    "dl.soon": {"en": "Coming soon", "it": "In arrivo", "es": "Próximamente"},
+    "dl.note": {
+      "en": "Coming soon to the App Store",
+      "it": "In arrivo sull'App Store",
+      "es": "Próximamente en el App Store"
+    },
+    "only": {"en": "iPhone only", "it": "Solo iPhone", "es": "Solo para iPhone"},
+
+    "step.1": {"en": "Tell the AI what you want", "it": "Di' all'AI cosa vuoi", "es": "Dile a la IA lo que quieres"},
+    "step.2": {
+      "en": "Get a first cut to start from",
+      "it": "Ottieni un primo montaggio da cui partire",
+      "es": "Obtén un primer corte para empezar"
+    },
+    "step.3": {"en": "Refine it on the timeline", "it": "Rifiniscilo sulla timeline", "es": "Púlelo en la línea de tiempo"},
+    "story.1.p": {
+      "en": "Pick your clips and say in a few words what the video is about. No templates to learn.",
+      "it": "Scegli le clip e di' in poche parole di cosa parla il video. Nessun modello da imparare.",
+      "es": "Elige tus clips y di en pocas palabras de qué trata el video. Sin plantillas que aprender."
+    },
+    "story.2.p": {
+      "en": "Vaultrek keeps the good parts of your clips, puts them in order and adds a title from your words.",
+      "it": "Vaultrek tiene le parti migliori delle tue clip, le mette in ordine e aggiunge un titolo dalle tue parole.",
+      "es": "Vaultrek conserva las mejores partes de tus clips, las pone en orden y añade un título a partir de tus palabras."
+    },
+    "story.in": {"en": "clips in", "it": "clip di partenza", "es": "clips de partida"},
+    "story.cut": {"en": "first cut", "it": "primo montaggio", "es": "primer corte"},
+    "example": {
+      "en": "Example numbers, for illustration. Your results depend on your clips.",
+      "it": "Numeri di esempio, solo illustrativi. I tuoi risultati dipendono dalle tue clip.",
+      "es": "Números de ejemplo, solo ilustrativos. Tus resultados dependen de tus clips."
+    },
+    "story.3.p": {
+      "en": "Trim a clip, move a title, try a look. Every cut stays editable.",
+      "it": "Accorcia una clip, sposta un titolo, prova un look. Ogni montaggio resta modificabile.",
+      "es": "Recorta un clip, mueve un título, prueba un look. Cada corte sigue siendo editable."
+    },
+    "idx.1": {"en": "Tell the AI", "it": "Dillo all'AI", "es": "Dile a la IA"},
+    "idx.2": {"en": "First cut", "it": "Primo montaggio", "es": "Primer corte"},
+    "idx.3": {"en": "Refine", "it": "Rifinisci", "es": "Pule"},
+
+    "ultra.h": {
+      "en": "One sentence to a first cut",
+      "it": "Da una frase a un primo montaggio",
+      "es": "De una frase a un primer corte"
+    },
+    "ultra.p": {
+      "en": "One sentence in.<br>A first cut out.<small>Then change anything you like on the timeline.</small>",
+      "it": "Entra una frase.<br>Esce un primo montaggio.<small>Poi cambi quello che vuoi sulla timeline.</small>",
+      "es": "Entra una frase.<br>Sale un primer corte.<small>Después cambia lo que quieras en la línea de tiempo.</small>"
+    },
+
+    "ai.h": {
+      "en": "The AI proposes.<br><span class=\"mu\">You stay in charge.</span>",
+      "it": "L'AI propone.<br><span class=\"mu\">Decidi tu.</span>",
+      "es": "La IA propone.<br><span class=\"mu\">Tú decides.</span>"
+    },
+    "ai.skip": {
+      "en": "Type what you want and tap Auto edit. In this example the AI picks 8 of 2,148 clips, lines them up as 12 clips and keeps 7 for a 30-second video. You can change every cut. Example numbers, for illustration. Your results depend on your clips.",
+      "it": "Scrivi cosa vuoi e tocca Auto edit. In questo esempio l'AI sceglie 8 clip su 2.148, le mette in fila come 12 clip e ne tiene 7 per un video di 30 secondi. Puoi cambiare ogni taglio. Numeri di esempio, solo illustrativi. I tuoi risultati dipendono dalle tue clip.",
+      "es": "Escribe lo que quieres y toca Auto edit. En este ejemplo la IA elige 8 de 2148 clips, los pone en fila como 12 clips y conserva 7 para un video de 30 segundos. Puedes cambiar cada corte. Números de ejemplo, solo ilustrativos. Tus resultados dependen de tus clips."
+    },
+    "ai.done": {
+      "en": "<b>Done</b> · you can change every cut",
+      "it": "<b>Fatto</b> · puoi cambiare ogni taglio",
+      "es": "<b>Listo</b> · puedes cambiar cada corte"
+    },
+    "ai.count": {"en": "of 2,148 clips picked", "it": "clip scelte su 2.148", "es": "de 2148 clips elegidos"},
+    "ai.kept": {
+      "en": "<b>7 of 12 clips kept · 0:30</b>",
+      "it": "<b>7 clip su 12 tenute · 0:30</b>",
+      "es": "<b>7 de 12 clips conservados · 0:30</b>"
+    },
+
+    "g.0.k": {"en": "Your camera roll", "it": "Il tuo rullino", "es": "Tu carrete"},
+    "g.0.h": {"en": "All that footage.", "it": "Tutto quel girato.", "es": "Todo ese material."},
+    "g.0.p": {"en": "Somewhere in there is your reel.", "it": "Lì dentro, da qualche parte, c'è il tuo reel.", "es": "En alguna parte está tu reel."},
+    "g.1.k": {"en": "01 · In", "it": "01 · Dentro", "es": "01 · Dentro"},
+    "g.1.h": {"en": "24 clips in.", "it": "Entrano 24 clip.", "es": "Entran 24 clips."},
+    "g.1.p": {"en": "Pick up to 30 clips from your camera roll.", "it": "Scegli fino a 30 clip dal tuo rullino.", "es": "Elige hasta 30 clips de tu carrete."},
+    "g.2.k": {"en": "02 · Picked", "it": "02 · Scelte", "es": "02 · Elegidos"},
+    "g.2.h": {"en": "The AI finds the moments.", "it": "L'AI trova i momenti.", "es": "La IA encuentra los momentos."},
+    "g.2.p": {"en": "Cuts, pace, titles and captions. A first cut, built for you.", "it": "Tagli, ritmo, titoli e sottotitoli. Un primo montaggio, fatto per te.", "es": "Cortes, ritmo, títulos y subtítulos. Un primer corte, hecho para ti."},
+    "g.3.k": {"en": "03 · Kept", "it": "03 · Tenute", "es": "03 · Conservados"},
+    "g.3.h": {"en": "7 moments kept.", "it": "7 momenti tenuti.", "es": "7 momentos conservados."},
+    "g.3.p": {"en": "The rest stays in your camera roll, untouched.", "it": "Il resto rimane nel tuo rullino, intatto.", "es": "El resto se queda en tu carrete, intacto."},
+    "g.4.k": {"en": "04 · Cut", "it": "04 · Montaggio", "es": "04 · Corte"},
+    "g.4.h": {"en": "One 0:30 cut.", "it": "Un montaggio da 0:30.", "es": "Un corte de 0:30."},
+    "g.4.p": {"en": "It opens in the editor. Trim, swap, reorder, then export in 9:16.", "it": "Si apre nell'editor. Accorcia, sostituisci, riordina, poi esporta in 9:16.", "es": "Se abre en el editor. Recorta, cambia, reordena y exporta en 9:16."},
+    "g.e.h": {"en": "Footage in. First cut out.", "it": "Entra il girato. Esce un primo montaggio.", "es": "Entra el material. Sale un primer corte."},
+    "g.e.p": {"en": "Three steps from your clips to a video you can post.", "it": "Tre passi dalle tue clip a un video da pubblicare.", "es": "Tres pasos de tus clips a un video listo para publicar."},
+    "g.e.k": {"en": "First cut", "it": "Primo taglio", "es": "Primer corte"},
+    "g.next": {"en": "See how it works", "it": "Guarda come funziona", "es": "Mira cómo funciona"},
+    "g.of": {"en": "of footage", "it": "di girato", "es": "de material"},
+    "g.cut": {"en": "your cut", "it": "il tuo montaggio", "es": "tu corte"},
+    "g.cap": {"en": "the <i>good</i> part", "it": "la parte <i>migliore</i>", "es": "la <i>mejor</i> parte"},
+    "day.h": {"en": "A day of editing", "it": "Un giorno di montaggio", "es": "Un día de edición"},
+    "day.skip": {
+      "en": "7:42 pm. 24 clips from today. Not one edited. Import: pick today's clips. 24 clips. Vaultrek goes through them so you don't have to. Picked: it picks the best moments. The rest stays in your camera roll. Nothing is deleted. Ready: your reel is ready. Cut: pauses out, good moments in. Rhythm: add music, tighten the cuts. Post: add captions, then post. Posted: a day of clips. One reel, tonight.",
+      "it": "19:42. 24 clip di oggi. Nemmeno una montata. Importazione: scegli le clip di oggi. 24 clip. Vaultrek le guarda al posto tuo. Scelte: sceglie i momenti migliori. Il resto rimane nel tuo rullino. Non viene cancellato niente. Pronto: il tuo reel è pronto. Taglia: via le pause, dentro i momenti buoni. Ritmo: metti la musica, stringi i tagli. Pubblica: aggiungi i sottotitoli, poi pubblica. Pubblicato: un giorno di clip. Un reel, stasera.",
+      "es": "19:42. 24 clips de hoy. Ni uno editado. Importación: elige los clips de hoy. 24 clips. Vaultrek los revisa para que no tengas que hacerlo tú. Elegidos: elige los mejores momentos. El resto se queda en tu carrete. No se borra nada. Listo: tu reel está listo. Corta: fuera las pausas, dentro lo bueno. Ritmo: pon música, ajusta los cortes. Publica: pon subtítulos y publica. Publicado: un día de clips. Un reel, esta noche."
+    },
+    "day.line": {
+      "en": "7:42 pm.<br>24 clips from today.<br><b>Not one edited.</b>",
+      "it": "19:42.<br>24 clip di oggi.<br><b>Nemmeno una montata.</b>",
+      "es": "19:42.<br>24 clips de hoy.<br><b>Ni uno editado.</b>"
+    },
+    "day.scroll": {"en": "Scroll", "it": "Scorri", "es": "Desliza"},
+    "day.a.k": {"en": "Import", "it": "Importazione", "es": "Importación"},
+    "day.a.h": {"en": "Pick today's clips.", "it": "Scegli le clip di oggi.", "es": "Elige los clips de hoy."},
+    "day.a.p": {
+      "en": "24 clips. Vaultrek goes through them so you don't have to.",
+      "it": "24 clip. Vaultrek le guarda al posto tuo.",
+      "es": "24 clips. Vaultrek los revisa para que no tengas que hacerlo tú."
+    },
+    "day.b.k": {"en": "Picked", "it": "Scelte", "es": "Elegidos"},
+    "day.b.h": {"en": "It picks the best moments.", "it": "Sceglie i momenti migliori.", "es": "Elige los mejores momentos."},
+    "day.b.p": {
+      "en": "The rest stays in your camera roll. Nothing is deleted.",
+      "it": "Il resto rimane nel tuo rullino. Non viene cancellato niente.",
+      "es": "El resto se queda en tu carrete. No se borra nada."
+    },
+    "day.c.k": {"en": "Ready", "it": "Pronto", "es": "Listo"},
+    "day.c.h": {"en": "Your reel is ready.", "it": "Il tuo reel è pronto.", "es": "Tu reel está listo."},
+    "day.w1": {"en": "CUT<i>.</i>", "it": "TAGLIA<i>.</i>", "es": "CORTA<i>.</i>"},
+    "day.s1": {
+      "en": "Pauses out. Good moments in.",
+      "it": "Via le pause. Dentro i momenti buoni.",
+      "es": "Fuera las pausas. Dentro lo bueno."
+    },
+    "day.w2": {"en": "RHYTHM<i>.</i>", "it": "RITMO<i>.</i>", "es": "RITMO<i>.</i>"},
+    "day.s2": {"en": "Add music. Tighten the cuts.", "it": "Metti la musica. Stringi i tagli.", "es": "Pon música. Ajusta los cortes."},
+    "day.w3": {"en": "POST<i>.</i>", "it": "PUBBLICA<i>.</i>", "es": "PUBLICA<i>.</i>"},
+    "day.s3": {
+      "en": "Add captions, then post.",
+      "it": "Aggiungi i sottotitoli, poi pubblica.",
+      "es": "Pon subtítulos y publica."
+    },
+    "day.e.k": {"en": "Posted", "it": "Pubblicato", "es": "Publicado"},
+    "day.e.h": {
+      "en": "A day of clips.<br>One reel, <b>tonight.</b>",
+      "it": "Un giorno di clip.<br>Un reel, <b>stasera.</b>",
+      "es": "Un día de clips.<br>Un reel, <b>esta noche.</b>"
+    },
+    "day.e.btn": {"en": "Get early access", "it": "Accesso anticipato", "es": "Acceso anticipado"},
+    "day.e.small": {"en": "iPhone only · coming soon to the App Store", "it": "Solo iPhone · in arrivo sull'App Store", "es": "Solo para iPhone · próximamente en el App Store"},
+
+    "cal.kick": {"en": "Launch calendar", "it": "Calendario di lancio", "es": "Calendario de lanzamiento"},
+    "cal.h": {"en": "Three steps. We'll tell you at each one.", "it": "Tre tappe. Ti avvisiamo a ogni passo.", "es": "Tres pasos. Te avisamos en cada uno."},
+    "cal.1.h": {"en": "Early access list", "it": "Lista di accesso anticipato", "es": "Lista de acceso anticipado"},
+    "cal.1.p": {"en": "Join with your email. We write when each step opens.", "it": "Iscriviti con la tua email. Ti scriviamo quando si apre ogni tappa.", "es": "Únete con tu correo. Te escribimos cuando se abra cada paso."},
+    "cal.2.h": {"en": "TestFlight", "it": "TestFlight", "es": "TestFlight"},
+    "cal.2.p": {"en": "Try the app early and tell us what to fix.", "it": "Prova l'app in anticipo e dicci cosa sistemare.", "es": "Prueba la app antes y dinos qué arreglar."},
+    "cal.3.h": {"en": "App Store", "it": "App Store", "es": "App Store"},
+    "cal.3.p": {"en": "Vaultrek goes live for iPhone.", "it": "Vaultrek arriva su iPhone.", "es": "Vaultrek llega al iPhone."},
+    "cal.date": {"en": "[DATE – Tommaso decides]", "it": "[DATA – decide Tommaso]", "es": "[FECHA – decide Tommaso]"},
+    "follow.k": {"en": "Follow", "it": "Seguici", "es": "Síguenos"},
+
+
+    "faq.h": {"en": "Questions", "it": "Domande", "es": "Preguntas"},
+    "faq.1.q": {"en": "Is Vaultrek free?", "it": "Vaultrek è gratis?", "es": "¿Vaultrek es gratis?"},
+    "faq.1.a": {
+      "en": "Yes. Editing by hand and exporting are free, with no export limit. The AI comes with a plan: you start with a 7-day free trial that includes up to 4 AI videos, and the plans and prices are shown in the app before you pay.",
+      "it": "Sì. Montare a mano ed esportare sono gratis, senza limiti di export. L'AI fa parte dei piani: inizi con una prova gratuita di 7 giorni che include fino a 4 video AI; piani e prezzi si vedono nell'app prima di pagare.",
+      "es": "Sí. Editar a mano y exportar son gratis, sin límite de exportaciones. La IA forma parte de los planes: empiezas con una prueba gratuita de 7 días que incluye hasta 4 vídeos con IA; los planes y precios se muestran en la app antes de pagar."
+    },
+    "faq.2.q": {"en": "How do credits work?", "it": "Come funzionano i crediti?", "es": "¿Cómo funcionan los créditos?"},
+    "faq.2.a": {
+      "en": "Your plan gives you a number of AI videos every month, and a few unused ones carry over for one month. Tap your plan in Settings to see how many are left and when they reset, or tap Buy a pack if you need more.",
+      "it": "Il tuo piano include un numero di video AI ogni mese, e alcuni di quelli non usati si riportano per un mese. Tocca il tuo piano in Settings per vedere quanti ne restano e quando si azzerano, oppure tocca Buy a pack (compra un pacchetto) se te ne servono di più.",
+      "es": "Tu plan incluye un número de videos con IA cada mes, y algunos de los que no uses se acumulan durante un mes. Toca tu plan en Settings para ver cuántos te quedan y cuándo se reinician, o toca Buy a pack (comprar un paquete) si necesitas más."
+    },
+    "faq.3.q": {
+      "en": "Which video formats can I export?",
+      "it": "In quali formati posso esportare?",
+      "es": "¿En qué formatos puedo exportar?"
+    },
+    "faq.3.a": {
+      "en": "Vaultrek exports an MP4 video in 9:16 for TikTok, Reels and Shorts, or in 1:1 or 16:9, at 720p or 1080p. Save it to Photos or share it to any app.",
+      "it": "Vaultrek esporta un video MP4 in 9:16 per TikTok, Reels e Shorts, oppure in 1:1 o 16:9, a 720p o 1080p. Salvalo in Foto o condividilo con qualsiasi app.",
+      "es": "Vaultrek exporta un video MP4 en 9:16 para TikTok, Reels y Shorts, o en 1:1 o 16:9, en 720p o 1080p. Guárdalo en Fotos o compártelo con cualquier app."
+    },
+    "faq.4.q": {"en": "How do I delete my data?", "it": "Come cancello i miei dati?", "es": "¿Cómo elimino mis datos?"},
+    "faq.4.a": {
+      "en": "Open Settings, tap Manage account, then Delete account and confirm. The data we keep for your account on our server is deleted too. No app? Follow the steps on the <a href=\"delete-data.html\">Delete my data</a> page.",
+      "it": "Apri Settings, tocca Manage account, poi Delete account e conferma. Vengono cancellati anche i dati del tuo account che teniamo sul nostro server. Non hai l'app? Segui i passi nella pagina <a href=\"delete-data.html\">Delete my data</a> (in inglese).",
+      "es": "Abre Settings, toca Manage account, luego Delete account y confirma. También se eliminan los datos de tu cuenta que guardamos en nuestro servidor. ¿No tienes la app? Sigue los pasos de la página <a href=\"delete-data.html\">Delete my data</a> (en inglés)."
+    },
+
+    "dl.kick": {"en": "Ready when you are", "it": "Pronto quando vuoi tu", "es": "Listo cuando tú quieras"},
+    "dl.word": {"en": "DOWNLOAD", "it": "SCARICA", "es": "DESCARGA"},
+    "dl.small": {
+      "en": "Vaultrek · AI video editor for iPhone",
+      "it": "Vaultrek · Editor video con AI per iPhone",
+      "es": "Vaultrek · Editor de video con IA para iPhone"
+    },
+
+    "foot.say": {
+      "en": "Cut straight to the good part.",
+      "it": "Vai dritto al meglio.",
+      "es": "Ve directo a la mejor parte."
+    },
+    "foot.legal": {"en": "Legal", "it": "Note legali", "es": "Legal"},
+    "foot.support": {"en": "Support", "it": "Assistenza", "es": "Soporte"},
+    "foot.delete": {"en": "Delete my data", "it": "Cancella i miei dati", "es": "Eliminar mis datos"},
+    "foot.licenses": {"en": "Credits &amp; licenses", "it": "Crediti e licenze", "es": "Créditos y licencias"},
+
+    "js.dl": {"en": "Download Vaultrek", "it": "Scarica Vaultrek", "es": "Descarga Vaultrek"},
+    "js.chip2": {
+      "en": "First cut ready · 14 clips",
+      "it": "Primo montaggio pronto · 14 clip",
+      "es": "Primer corte listo · 14 clips"
+    },
+    "js.chip3": {"en": "Clip 6 trimmed · 0.4 s", "it": "Clip 6 accorciata · 0,4 s", "es": "Clip 6 recortado · 0,4 s"},
+    "js.typing": {"en": "Typing…", "it": "Scrittura…", "es": "Escribiendo…"},
+    "js.picking": {
+      "en": "Picking from 2,148 clips…",
+      "it": "Scelta tra 2.148 clip…",
+      "es": "Eligiendo entre 2148 clips…"
+    },
+    "js.picked": {
+      "en": "<b>8 picked</b> · 0:58 of clips",
+      "it": "<b>8 scelte</b> · 0:58 di clip",
+      "es": "<b>8 elegidos</b> · 0:58 de clips"
+    },
+    "js.lined": {"en": "12 clips lined up · 0:58", "it": "12 clip in fila · 0:58", "es": "12 clips en fila · 0:58"},
+    "js.trimming": {"en": "Trimming to 0:30…", "it": "Taglio a 0:30…", "es": "Recortando a 0:30…"},
+    "js.fast": {"en": "Fast cuts · ", "it": "Tagli veloci · ", "es": "Cortes rápidos · "},
+    "js.row": {"en": "12 clips · 0:58", "it": "12 clip · 0:58", "es": "12 clips · 0:58"},
+
+    "legal.note": {
+      "en": "",
+      "it": "Questa pagina è disponibile solo in inglese.",
+      "es": "Esta página solo está disponible en inglés."
+    },
+    "legal.back": {"en": "", "it": "Torna al sito in italiano", "es": "Volver al sitio en español"}
+  }
+}

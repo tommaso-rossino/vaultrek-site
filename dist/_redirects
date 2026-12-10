@@ -1,0 +1,15 @@
+# Cloudflare Pages redirects (T1451). Copied to dist/ by tools/pack.py. The local preview (tools/serve-dist.py)
+# only repeats the /invite/* rule.
+# Short and old addresses that people may type: one hop each, to the page that answers 200.
+# www -> bare domain is NOT set here: it is a redirect rule of the domain (see DEPLOY-CLOUDFLARE.md, step 6).
+/home            /                  301
+/privacy-policy  /privacy.html      301
+/terms-of-use    /terms.html        301
+/help            /support.html      301
+/delete          /delete-data.html  301
+/delete-account  /delete-data.html  301
+/credits         /licenses.html     301
+/licences        /licenses.html     301
+# Brand invite (T1487): rewrite, not redirect (the token stays in the address). The target has no .html: Pages answers
+# /invite.html with a redirect to /invite.
+/invite/*        /invite            200

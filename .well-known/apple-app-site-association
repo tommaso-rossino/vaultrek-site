@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID_DA_CONFERMARE.com.sneprl.vaultrek"],
+        "components": [{ "/": "/invite/*" }]
+      }
+    ]
+  }
+}

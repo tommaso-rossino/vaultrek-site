@@ -1,0 +1,7 @@
+# SEO of the packed site (T1626)
+
+`tools/pack.py` writes `sitemap.xml`, `robots.txt`, hreflang, JSON-LD (home pages only) and the robots meta into `dist/`; `SITE_URL` and `SITE_INDEXABLE` live in one place, `seo.config.json` (environment variables of the same name win). `scripts/check-seo.mjs` checks the package and runs inside `tools/premerge.sh`.
+Preview (default, `SITE_INDEXABLE=false`): `check-seo OK: 8 indexable pages + 16 utility pages, sitemap 8 addresses, SITE_URL=https://example.invalid SITE_INDEXABLE=false, noindex on 24/24 pages, robots.txt Disallow: /` (exit 0)
+Real site (`SITE_INDEXABLE=true` for pack.py and the check): `check-seo OK: 8 indexable pages + 16 utility pages, sitemap 8 addresses, SITE_URL=https://example.invalid SITE_INDEXABLE=true, noindex on 16/24 pages, robots.txt Allow: /` (exit 0; the 16 are the 404 page and the waiting list pages, noindex for ever)
+A package built in one mode and checked in the other, a missing canonical or hreflang, an hreflang to a missing page or a sitemap that differs from the pages all end with `check-seo FAIL` and exit 1.
+To publish: `SITE_URL=https://yourdomain.com SITE_INDEXABLE=true python3 -I sito-web/tools/pack.py`, then the same two variables in front of `node sito-web/scripts/check-seo.mjs`. Support, Privacy, Terms, Delete my data and Credits are English only (hreflang en + x-default); How it works, Pricing and FAQ are sections of the home page.

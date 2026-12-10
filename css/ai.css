@@ -1,0 +1,89 @@
+/* Vaultrek site: "The AI proposes" (T1449). Values come from the prototype design/sito-animato/f-lama/index.html (T1427).
+   This file is the END state (8 clips picked, 7 of 12 kept): reduced motion shows it as it is.
+   js/ai.js adds .live to #ai and scrubs everything from the start state. Only transform and opacity move. */
+
+#ai{min-height:0}
+.apin{position:relative;height:100vh;height:100svh;overflow:hidden}
+.al{position:absolute;left:var(--pad-sec);top:50%;transform:translateY(-50%);width:min(540px,38vw);z-index:3}
+/* prototype: min(5vw,64px) with Helvetica; Archivo Black is wider, so the size is lower to keep each sentence on one line */
+#ai h2{font:900 min(3.9vw,50px)/1.04 var(--big);letter-spacing:-.04em}
+#ai h2 .mu{color:var(--mute)}
+.abar{display:flex;gap:12px;margin-top:34px}
+.afield{flex:1;min-width:0;display:flex;align-items:center;height:64px;padding:0 20px;border:2px solid var(--ink);border-radius:16px;background:var(--surf);font:500 16px var(--mono);white-space:nowrap;overflow:hidden}
+.afield .pr{color:var(--mute);margin-right:10px}
+.afield .cc{flex:none;display:none;width:10px;height:22px;margin-left:2px;background:var(--red);animation:ai-blink 1s steps(1) infinite}
+@keyframes ai-blink{50%{opacity:0}}
+#ai.live:not(.sent) .afield .cc{display:block}
+.afield .ph2{margin-left:8px;color:var(--mute)}
+.afield .ty:not(:empty)~.ph2{display:none}
+.agoo{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;height:64px;padding:0 22px;border-radius:16px;background:var(--red);color:var(--on-red);font-size:17px;font-weight:800;white-space:nowrap;transition:transform .15s}
+.agoo svg{width:17px;height:17px;fill:var(--on-red)}
+.agoo .gl{position:absolute;inset:-6px;border-radius:21px;border:5px solid rgba(207,42,36,.3);opacity:0;transition:opacity .3s}
+#ai.full .agoo .gl{opacity:1}
+.agoo.press{transform:scale(.93)}
+.ast{min-height:18px;margin-top:16px;font:600 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ast b,.aft b{color:var(--ink)}
+
+/* right column: counter, wall, row, footer line. --rest = everything that is not the wall. */
+.ar{--rest:calc(170px + min(190px,14.82cqw - 10px));container-type:inline-size;position:absolute;right:var(--pad-sec);left:calc(var(--pad-sec) + min(540px,38vw) + 5vw);top:max(104px,12vh);bottom:max(40px,6vh);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.acnt{display:flex;align-items:baseline;gap:12px;font:600 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.acnt b{min-width:.62em;font:900 64px/.8 var(--big);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+/* on short screens the wall gets narrower instead of pushing the row out of the screen */
+.awrap{position:relative;width:min(100%,calc((100vh - max(104px,12vh) - max(40px,6vh) - var(--rest)) * 1.6))}
+.awall{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.aw{position:relative;aspect-ratio:1;background:var(--ghost)}
+.aw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aw.pk{z-index:2;transform:scale(1.1)}
+.aw .mk{position:absolute;inset:-3px;border:3px solid var(--red)}
+.aw:not(.pk) .mk{display:none}
+.aw .mk b{position:absolute;right:-11px;top:-11px;width:24px;height:24px;border-radius:50%;background:var(--red);color:var(--on-red);font:700 12px/24px var(--mono);text-align:center}
+.adim{position:absolute;inset:-2px;background:var(--bg);opacity:.72;z-index:1;pointer-events:none}
+.arow{position:relative;z-index:3;display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.ac{position:relative;aspect-ratio:9/16;max-height:190px;border-radius:6px;overflow:hidden;background:var(--ghost)}
+.ac img{width:100%;height:100%;object-fit:cover}
+.ac b{position:absolute;left:4px;top:4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:rgba(0,0,0,.6);color:#fff;font:700 10px/17px var(--mono);text-align:center}
+.ac .x{position:absolute;inset:0;border:3px solid var(--red);border-radius:6px;opacity:0}
+/* end state: the 5 cut clips are gone and the 7 kept ones close the gaps */
+.ac.cut{display:none}
+#ai.live .ac{will-change:transform,opacity}
+#ai.live .ac.cut{display:block}
+/* the blade (tilted 4 degrees) that crosses the row */
+.ablade{position:absolute;left:0;top:-18px;bottom:-18px;width:4px;margin-left:-2px;background:var(--red);border-radius:2px;opacity:0;z-index:3}
+.ablade::before{content:"";position:absolute;left:-5px;top:-9px;border:7px solid transparent;border-top:9px solid var(--red)}
+.aft{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-variant-numeric:tabular-nums}
+.aex{font-size:12px;color:var(--mute)}
+
+@media (max-width:899px){
+  .al{left:20px;right:20px;top:84px;transform:none;width:auto}
+  .al .kick{margin-bottom:10px}
+  #ai h2{font-size:28px}
+  .abar{margin-top:16px;gap:8px}
+  .afield{height:50px;padding:0 10px;font-size:11px;letter-spacing:-.02em;border-radius:12px}
+  .afield .pr{display:none}
+  .afield .cc{width:7px;height:16px}
+  .agoo{height:50px;padding:0 12px;font-size:13px;gap:5px;border-radius:12px}
+  .agoo svg{width:12px;height:12px}
+  .agoo .gl{border-radius:17px}
+  .ast{font-size:10px;margin-top:12px}
+  .ar{--rest:160px;left:20px;right:20px;top:270px;bottom:14px;gap:10px}
+  .acnt{font-size:11px;gap:8px}.acnt b{font-size:40px}
+  /* 6 x 5 tiles; on an iPhone SE (667 px high) the wall shrinks so its last rows never cover the row of clips */
+  .awrap{width:min(100%,calc((100svh - 284px - var(--rest)) * 1.2))}
+  .awall{grid-template-columns:repeat(6,1fr);gap:2px}
+  .aw:nth-child(n+31){display:none}
+  .aw .mk{inset:-2px;border-width:2px}
+  .aw .mk b{width:18px;height:18px;right:-7px;top:-7px;font-size:10px;line-height:18px}
+  .arow{gap:3px}
+  .ac{max-height:60px;border-radius:4px}.ac .x{border-width:2px;border-radius:4px}
+  .ac b{left:2px;top:2px;min-width:13px;height:13px;padding:0 2px;font-size:8px;line-height:13px}
+  .aft{font-size:10px}
+  .aex{font-size:10px}
+}
+
+/* reduced motion: no pin, the section is a still picture of the end state */
+html.rm .apin{height:auto;overflow:visible;display:grid;grid-template-columns:min(540px,38vw) 1fr;gap:5vw;align-items:center;padding:130px var(--pad-sec) 110px}
+html.rm .al,html.rm .ar{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:auto}
+html.rm .awrap{width:100%}
+@media (max-width:899px){
+  html.rm .apin{grid-template-columns:1fr;gap:28px;padding:90px 20px 70px}
+}

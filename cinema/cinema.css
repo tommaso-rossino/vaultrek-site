@@ -1,0 +1,196 @@
+/* Vaultrek cinematic scroll page (T1718), built from the approved prototype design/sito-cinema/prototipo.html (T1717).
+   Colours, type and shapes come from design/redesign/DESIGN.md (dark theme tokens).
+   Base rules = the STILL page (no JavaScript, reduced motion, Low Power Mode): readable sections with images.
+   Rules under `.mo` (set by cinema.js before the first paint) = the pinned, scroll-driven scenes.
+   Only transform and opacity are animated, from one requestAnimationFrame loop in cinema.js. */
+:root{
+  --bg:#0b0b0f; --surface:#15161c; --raised:#1e2029; --high:#2a2d38; --border:#2e313c; --border-strong:#8a90a0;
+  --text:#f2f3f7; --text2:#a3a9b7; --text3:#8a90a0;
+  --primary:#cf2a24; --primary-pressed:#a81f1a; --on-primary:#ffffff;
+  --selection:#5ef2e0; --media:#000000; --scrim:rgba(0,0,0,.6);
+  --enter:cubic-bezier(0,0,0,1); --press:cubic-bezier(.2,0,0,1);
+  --k:1;                    /* scene length factor: 1 on a computer, shorter on a phone */
+  --ph:min(70vh,620px);     /* phone height */
+  --pad:clamp(20px,7vw,120px);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;
+}
+@media (max-width:700px){ :root{ --k:.72; --ph:min(60vh,500px); } }
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);color-scheme:dark;
+  font-family:var(--font);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.skip{position:absolute;left:16px;top:-60px;z-index:30;padding:10px 14px;border-radius:10px;background:var(--raised);color:var(--text);
+  font:600 15px/20px var(--font);text-decoration:none}
+.skip:focus{top:12px}
+
+/* ---------- header and fixed indicators ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:calc(16px + env(safe-area-inset-top)) clamp(16px,3vw,40px) 16px;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px/22px var(--font)}
+.brand svg{width:28px;height:21px}
+.btn2{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:10px;background:var(--raised);
+  color:var(--text);font:600 15px/20px var(--font);text-decoration:none;transition:transform .1s var(--press),background .1s}
+.btn2:active{transform:scale(.97);background:var(--high)}
+.bar{position:fixed;left:0;top:0;height:2px;width:100%;z-index:21;background:var(--selection);
+  transform-origin:0 50%;transform:scaleX(0);display:none}
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;justify-content:space-between;
+  padding:14px clamp(16px,3vw,40px) calc(14px + env(safe-area-inset-bottom));font:500 13px/18px var(--font);color:var(--text2);
+  font-variant-numeric:tabular-nums;pointer-events:none}
+.hud b{color:var(--text);font-weight:600}
+.mo .bar{display:block}
+.mo .hud{display:flex}
+.kick{font:600 13px/18px var(--font);color:var(--text2);text-transform:uppercase;letter-spacing:.08em}
+
+/* =====================================================================================
+   STILL PAGE (base): every scene is a normal section, text and images always visible
+   ===================================================================================== */
+.scene{position:relative}
+.frame{position:relative}
+.inner{position:relative}
+.stage,.veil,.hint,.glow,.ticks,.lb,.shade,.layer,.vaultwrap,.strip{display:none}
+
+.open{text-align:center;padding:calc(140px + env(safe-area-inset-top)) 20px 40px}
+.title{font-weight:700;font-size:clamp(40px,7.4vw,112px);line-height:1.02;letter-spacing:-.025em;margin:14px auto 0;max-width:12em}
+.title .w{display:inline-block}
+.sub{margin:18px auto 0;max-width:30em;font:400 17px/24px var(--font);color:var(--text2)}
+
+.s2 .inner{padding:20px var(--pad) 80px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.step .n{font:500 15px/20px var(--font);color:var(--text2);font-variant-numeric:tabular-nums}
+.step h2{font-weight:700;font-size:clamp(24px,2.2vw,34px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 14px}
+.step p{font:400 17px/24px var(--font);color:var(--text2);max-width:24em}
+.step .shot{width:100%;max-width:240px;height:auto;border-radius:22px;margin-bottom:16px;box-shadow:inset 0 0 0 1px var(--border);background:var(--media)}
+@media (max-width:900px){ .steps{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+.s3 .frame{background:var(--bg)}
+.say{display:flex;flex-direction:column;justify-content:center;min-height:70vh;padding:120px var(--pad) 80px}
+.say .kick{margin-bottom:20px}
+.say .line-text{font-weight:700;font-size:clamp(34px,5.4vw,80px);line-height:1.08;letter-spacing:-.02em;max-width:15em}
+
+.s4 .frame{background:var(--bg)}
+.priv{max-width:640px;margin:0 var(--pad);padding:80px 0;position:relative;z-index:2}
+.priv h2{font-weight:700;font-size:clamp(34px,4.2vw,64px);line-height:1.04;letter-spacing:-.02em;margin:12px 0 26px}
+.priv ul{list-style:none;display:grid;gap:14px}
+.priv li{display:flex;gap:12px;align-items:flex-start;font:400 17px/24px var(--font);color:var(--text2)}
+.priv li b{color:var(--text);font-weight:600}
+.priv li svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--text2)}
+
+.s5 .frame{background:var(--media)}
+.end{position:relative;min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px;z-index:2}
+.end h2{font-weight:700;font-size:clamp(40px,6.4vw,96px);line-height:1.02;letter-spacing:-.025em;max-width:11em}
+.end p{margin-top:16px;font:400 17px/24px var(--font);color:var(--text2)}
+.cta{margin-top:30px;display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 24px;border-radius:9999px;background:var(--primary);
+  color:var(--on-primary);font:600 17px/22px var(--font);text-decoration:none;transition:background .1s var(--press)}
+.cta svg{color:var(--on-primary)}
+.cta:hover{background:var(--primary-pressed)}
+.cta:focus-visible,.btn2:focus-visible,.foot a:focus-visible,.brand:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.end .small{margin-top:14px;font:500 13px/18px var(--font);color:var(--text2)}
+.foot{position:relative;z-index:4;display:flex;justify-content:center;gap:20px;padding:0 0 calc(24px + env(safe-area-inset-bottom));
+  font:500 13px/18px var(--font);color:var(--text2)}
+.foot a{text-decoration:none;padding:12px 4px}
+
+/* =====================================================================================
+   MOTION (.mo): pinned scenes driven by scroll, exactly as the T1717 prototype
+   ===================================================================================== */
+/* --k shortens only the travel (the part beyond the first screen), never the screen itself */
+.mo .scene{height:calc((100 + (var(--len) - 100) * var(--k)) * 1vh)}
+.mo .frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.mo .cover{margin-top:-100vh;margin-top:-100svh}       /* the next scene slides over the previous one */
+.mo .cover>.frame{box-shadow:0 -1px 0 var(--border),0 -30px 60px var(--scrim)}
+/* scenes 3 and 4 keep their full length on a phone too: shortened, the next scene covered them before the text was read */
+.s3,.s4{--k:1}
+.mo .veil{display:block;position:absolute;inset:0;background:var(--media);opacity:0;pointer-events:none;z-index:5}
+.mo .inner{position:absolute;inset:0;will-change:transform}
+.mo .step .shot{display:none}
+
+/* act 1+2: one phone, still for two scenes */
+.act{position:relative;z-index:1}
+.mo .stage{display:block;position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;z-index:1}
+.mo .glow{display:block;position:absolute;left:50%;top:50%;width:min(90vw,900px);height:min(90vw,900px);margin:calc(min(90vw,900px)/-2) 0 0 calc(min(90vw,900px)/-2);opacity:0}
+.glow img{position:absolute;inset:25%;width:50%;height:50%;object-fit:cover;filter:blur(70px) saturate(1.3);opacity:0;border-radius:50%}
+.phone{position:absolute;left:50%;top:50%;height:var(--ph);aspect-ratio:1206/2622;width:calc(var(--ph) * 1206 / 2622);
+  margin-top:calc(var(--ph)/-2);margin-left:calc(var(--ph) * 1206 / 2622 / -2);transform-origin:50% 50%;will-change:transform;
+  transform:translate3d(0,100vh,0)}
+.body{position:absolute;inset:calc(var(--ph)*-.018);border-radius:calc(var(--ph)*.085);background:var(--surface);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 0 0 calc(var(--ph)*.012) var(--media),0 40px 90px rgba(0,0,0,.7)}
+.screen{position:absolute;inset:0;border-radius:calc(var(--ph)*.07);overflow:hidden;background:var(--media)}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.screen img:first-child{opacity:1}
+.island{position:absolute;left:50%;top:calc(var(--ph)*.016);width:28%;height:calc(var(--ph)*.042);
+  transform:translateX(-50%);border-radius:99px;background:var(--media);z-index:2}
+.s1,.s2{z-index:2}
+.mo .s1 .frame,.mo .s2 .frame{z-index:2}
+
+/* scene 1: opening */
+.mo .open{position:absolute;left:0;right:0;top:clamp(84px,15vh,150px);padding:0 20px}
+.mo .title .w{opacity:0;transform:translateY(.45em)}
+.mo .sub{opacity:0}
+.mo .hint{display:flex;position:absolute;right:clamp(20px,4vw,56px);bottom:72px;flex-direction:column;align-items:center;gap:8px;
+  font:500 13px/18px var(--font);color:var(--text2);opacity:0}
+.hint i{width:1px;height:36px;background:var(--text3);transform-origin:50% 0;animation:hint 1.8s var(--enter) infinite}
+@keyframes hint{0%{transform:scaleY(0);opacity:1}70%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* scene 2: the app screens */
+.mo .s2 .inner{padding:0}
+.mo .steps{display:block;position:absolute;left:clamp(24px,7vw,120px);top:50%;width:min(34vw,430px);transform:translateY(-50%)}
+.mo .step{position:absolute;left:0;top:0;opacity:0;transform:translateY(-50%)}
+.mo .step h2{font-size:clamp(34px,3.6vw,56px)}
+.mo .ticks{display:flex;position:absolute;left:clamp(24px,7vw,120px);top:calc(50% + 150px);gap:6px;opacity:0}
+.ticks span{width:36px;height:4px;border-radius:99px;background:var(--raised);overflow:hidden}
+.ticks span i{display:block;height:100%;background:var(--selection);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:900px){
+  .mo .steps{left:20px;right:20px;width:auto;top:auto;bottom:calc(52px + env(safe-area-inset-bottom));transform:none;height:132px}
+  .mo .step{top:auto;bottom:0;transform:none}
+  .mo .step h2{font-size:28px;margin:4px 0 6px}
+  .mo .step p{font-size:15px;line-height:20px}
+  .mo .ticks{left:20px;top:auto;bottom:calc(196px + env(safe-area-inset-bottom))}
+  .ticks span{width:28px}
+  /* at the bottom, under the phone captions, a backdrop keeps the text readable */
+  .mo .s2 .shade{display:block;position:absolute;left:0;right:0;bottom:0;height:44%;
+    background:linear-gradient(to top,var(--bg) 45%,rgba(11,11,15,0));opacity:0}
+}
+
+/* scene 3: one sentence */
+.s3{z-index:3}
+.mo .say{position:absolute;inset:0;min-height:0;flex-direction:row;align-items:center;justify-content:center;padding:0 var(--pad)}
+.mo .say .w{opacity:.2}
+.mo .say .kick{position:absolute;top:clamp(84px,14vh,140px);left:var(--pad);margin:0}
+
+/* scene 4: privacy, in layers */
+.s4{z-index:4}
+.mo .layer{display:block;position:absolute;inset:0;pointer-events:none;will-change:transform}
+.tile{position:absolute;border-radius:14px;overflow:hidden;background:var(--media);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.l1 .tile{opacity:.28}.l2 .tile{opacity:.45}.l3 .tile{opacity:.75}
+.mo .vaultwrap{display:block;position:absolute;inset:0 0 0 38%}
+.vault{position:absolute;left:50%;top:50%;width:clamp(180px,22vw,300px);aspect-ratio:1;margin:calc(clamp(180px,22vw,300px)/-2) 0 0 calc(clamp(180px,22vw,300px)/-2);
+  border-radius:50%;background:radial-gradient(circle at 50% 38%,var(--raised),var(--bg) 70%);box-shadow:inset 0 0 0 1px var(--border),0 30px 80px rgba(0,0,0,.8);
+  display:flex;align-items:center;justify-content:center;opacity:0}
+.vault svg{width:34%;height:34%;color:var(--text)}
+.mo .priv{position:absolute;left:clamp(24px,7vw,120px);top:50%;transform:translateY(-50%);max-width:min(36vw,470px);margin:0;padding:0}
+.mo .priv .kick,.mo .priv h2,.mo .priv li{opacity:0}
+@media (max-width:900px){
+  .mo .priv{left:20px;right:20px;max-width:none;top:auto;bottom:calc(56px + env(safe-area-inset-bottom));transform:none}
+  .mo .priv h2{font-size:32px;margin:8px 0 16px}
+  .mo .priv li{font-size:15px;line-height:20px}
+  .mo .vaultwrap{inset:0 0 46% 0}
+  .mo .s4 .shade{display:block;position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top,var(--bg) 62%,rgba(11,11,15,0))}
+}
+
+/* scene 5: closing */
+.s5{z-index:5}
+.mo .strip{display:flex;position:absolute;left:0;top:50%;gap:18px;height:min(62vh,520px);margin-top:calc(min(62vh,520px)/-2);opacity:0;will-change:transform}
+.strip img{height:100%;width:auto;max-width:none;border-radius:22px;opacity:.9}
+.mo .end{position:absolute;inset:0;min-height:0;padding:0 20px;
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.92) 30%,rgba(0,0,0,.55) 75%)}
+.mo .end h2,.mo .end p,.mo .cta{opacity:0}
+.mo .lb{display:block;position:absolute;left:0;right:0;height:11vh;background:var(--media);z-index:3;transform:scaleY(0)}
+.lb.t{top:0;transform-origin:50% 0}.lb.b{bottom:0;transform-origin:50% 100%}
+.mo .foot{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));padding:0}
+.mo .foot a{padding:12px 4px}
+/* on a phone the legal links would sit on the same line as the scene name and timecode: lift them above it */
+@media (max-width:700px){ .mo .foot{bottom:calc(44px + env(safe-area-inset-bottom))} }

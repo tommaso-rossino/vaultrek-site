@@ -1,0 +1,146 @@
+/* Vaultrek site "F Lama": hero (T1447). Layout values come from design/sito-animato/f-lama/index.html.
+   This file holds the END state of everything: the intro and the scroll are driven by js/hero.js (GSAP).
+   Animate transform and opacity only. The one exception is stroke-dashoffset on the red lines (they draw themselves). */
+
+/* until the intro has written its start state (class set by the inline script in <head>, removed by hero.js) */
+html.pre #hero .stage,html.pre header{opacity:0}
+
+/* ---------- stage: pinned for one more screen by ScrollTrigger on desktop ---------- */
+#hero{min-height:0}
+.stage{position:relative;height:100vh;height:100svh;overflow:hidden}
+.vis{position:absolute;inset:0}
+/* giant word behind the phone, two rows. Prototype: 20vw with Helvetica; Archivo Black is wider */
+.row{position:absolute;white-space:nowrap;will-change:transform;pointer-events:none}
+.row span{display:block;font:900 17.2vw/.8 var(--big);letter-spacing:-.05em;color:var(--ghost)}
+.r1{left:-7vw;top:9vh}
+.r2{left:33vw;top:74vh}
+/* red lines that draw themselves: pathLength=1 with dasharray 1. No vector-effect:non-scaling-stroke (breaks the dash in WebKit) */
+.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
+.lines line{stroke:var(--red);stroke-width:5;stroke-linecap:round;fill:none;stroke-dasharray:1 1.01;stroke-dashoffset:0}
+.lines line.scroll{stroke-dashoffset:1}
+.lines.m{display:none}
+/* phone: .pw moves with the scroll, .pin with the intro, .phone holds the scale */
+.pw{position:absolute;left:50%;top:52%;width:300px;height:650px;margin:-325px 0 0 -150px;will-change:transform;z-index:3}
+.pin,.phone{width:300px;height:650px}
+.phone{position:relative;transform:scale(var(--k,1));transform-origin:50% 50%}
+.chip{position:absolute;right:calc(100% - 300px*(1 - var(--k,1))/2 - 34px);top:calc(325px - 325px*var(--k,1) + 548px*var(--k,1));z-index:4;
+  display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:14px;background:var(--surf);border:1px solid var(--line);
+  box-shadow:0 18px 40px rgba(0,0,0,.18);font-size:14px;font-weight:700;white-space:nowrap}
+.chip::before{content:"";width:9px;height:9px;flex:none;background:var(--red);transform:rotate(-8deg)}
+.chip b{font:600 11px var(--mono);letter-spacing:.12em;color:var(--mute)}
+/* copy */
+.copy{position:absolute;left:max(40px,6vw);top:50%;transform:translateY(-46%);width:min(470px,calc(50vw - 170px - 6vw - 24px));z-index:4}
+/* prototype: min(5.3vw,8.6vh) with Helvetica */
+#hero h1{font:900 min(4.5vw,7.4vh)/1 var(--big);letter-spacing:-.04em}
+/* "good part": the blade crosses it, then opens into a red band; white on red = 5.2:1 */
+.hl{position:relative;display:inline-block;white-space:nowrap;color:var(--on-red);padding:0 .1em;margin:0 -.04em;z-index:0}
+.hl i{font-style:normal}
+.hl .band{position:absolute;left:0;right:0;top:.06em;bottom:.02em;z-index:-1;background:var(--red);transform:skewX(-8deg)}
+.hl .blade{position:absolute;left:-18%;right:-18%;top:55%;height:4px;margin-top:-2px;background:var(--red);border-radius:2px;transform-origin:0 50%;transform:rotate(-4deg) scaleX(0);opacity:0}
+/* ink copy of the words: visible only before the band opens (the colour never animates, two layers cross-fade) */
+.hl .hl-k{position:absolute;left:.1em;top:0;color:var(--ink);opacity:0}
+.sub{margin-top:22px;font-size:19px;line-height:1.45;color:var(--mute);max-width:440px}
+.cta{display:flex;align-items:center;gap:18px;margin-top:30px;flex-wrap:wrap}
+/* on its own line: the short "Coming soon" pill would leave it side by side, under the second intro line */
+.note{flex-basis:100%;font-size:15px;font-weight:600;color:var(--mute)}
+/* points 01/02/03: off = dimmed, on = line drawn + red square, act = bigger square */
+.steps{position:absolute;right:max(40px,6vw);top:50%;transform:translateY(-38%);z-index:4;list-style:none;width:min(320px,calc(50vw - 170px - 6vw - 40px))}
+.steps li{position:relative;display:flex;gap:16px;align-items:baseline;padding:20px 0;border-top:2px solid var(--line);font-size:19px;font-weight:700;line-height:1.3}
+.steps li:last-child{border-bottom:2px solid var(--line)}
+.steps li i{position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.6,0,.2,1)}
+.steps li em{position:relative;flex:none;width:11px;height:11px;border:2px solid var(--line);transform:rotate(-8deg) translateY(-1px);transition:transform .3s}
+.steps li em::after{content:"";position:absolute;inset:-2px;background:var(--red);opacity:0;transition:opacity .3s}
+.steps b{font:600 13px var(--mono);letter-spacing:.12em;min-width:26px;opacity:.66;transition:opacity .3s}
+.steps li span{opacity:.66;transition:opacity .4s}
+.steps li.on span{opacity:1}
+.steps li.on i{transform:scaleX(1)}
+.steps li.on em::after{opacity:1}
+.steps li.act em{transform:rotate(-8deg) translateY(-1px) scale(1.45)}
+.steps li.act b{opacity:1}
+
+/* ---------- phone screen: the app editor in real HTML, with the face-free photos ---------- */
+.phone .body{position:absolute;inset:0;border-radius:52px;background:var(--frame);box-shadow:0 50px 100px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.06) inset}
+.scr{position:absolute;inset:9px;border-radius:44px;overflow:hidden;background:var(--a-bg);color:var(--a-ink);font-family:-apple-system,"SF Pro Text","Helvetica Neue",sans-serif}
+.sb{height:40px;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0 30px;font-size:14px;font-weight:600}
+.sb .isl{position:absolute;left:50%;top:10px;width:84px;height:24px;margin-left:-42px;border-radius:14px;background:#000}
+.sb svg{height:11px}
+.tb{display:flex;align-items:center;gap:9px;height:40px;padding:0 10px 0 12px}
+.tb .t{font-size:15px;font-weight:700;margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tb .spark{width:28px;height:28px;border-radius:50%;background:var(--a-raised);display:grid;place-items:center}
+.tb .exp{display:flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:14px;background:var(--red);color:var(--on-red);font-size:13px;font-weight:700}
+.tb .exp .ico{width:13px;height:13px}
+.video{position:relative;height:250px;background:#000;overflow:hidden}
+/* ONE blurred layer behind the photo (the prototype had 14): hero.js swaps its image when the clip changes */
+.video .bl{position:absolute;inset:-20px;background:url("../img/clip/m01.webp") center/cover;filter:blur(14px) brightness(.55)}
+.fr{position:absolute;inset:0;opacity:0;transition:opacity .55s ease}
+.fr.on{opacity:1}
+.fr img{position:absolute;left:50%;top:0;height:100%;width:auto;aspect-ratio:9/16;transform:translateX(-50%);object-fit:cover}
+.ov{position:absolute;left:0;right:0;top:70%;text-align:center;color:#fff;font:800 13px/1 -apple-system,"Helvetica Neue",sans-serif;letter-spacing:.06em;text-shadow:0 1px 6px rgba(0,0,0,.5);transition:opacity .3s}
+.ov.off{opacity:0}
+.vbtn{position:absolute;bottom:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center}
+.vbtn .ico{width:14px;height:14px}
+.row2{display:flex;align-items:center;justify-content:space-between;height:34px;padding:0 10px}
+.sz{display:flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:12px;background:var(--a-raised);font-size:11px;font-weight:600}
+.sz .ico{width:12px;height:12px}
+.fmt{font-size:11px;color:var(--a-mute)}
+.trans{display:grid;grid-template-columns:1fr auto auto 1fr;align-items:center;gap:12px;height:36px;padding:0 10px;font:500 12px -apple-system,sans-serif;font-variant-numeric:tabular-nums}
+.trans .tot{text-align:right}
+.play{width:30px;height:30px;border-radius:50%;background:var(--a-raised);display:grid;place-items:center}
+.play svg{width:13px;height:13px;fill:currentColor}
+.trans>svg{width:14px;height:14px;fill:currentColor}
+.tl{position:relative;height:124px;overflow:hidden}
+.mv{position:absolute;left:0;top:0;bottom:0;will-change:transform}
+.ruler{position:relative;height:20px;font-size:9px;color:var(--a-mute)}
+.ruler span{position:absolute;top:2px;transform:translateX(-50%)}
+.ruler i{position:absolute;bottom:2px;width:1px;height:4px;background:var(--a-ter)}
+.addov{position:absolute;top:22px;left:2px;display:flex;align-items:center;gap:5px;height:22px;padding:0 10px;border-radius:11px;border:1px solid var(--a-line);background:var(--a-surf);font-size:10px;font-weight:600;white-space:nowrap}
+.addov .ico{width:10px;height:10px}
+.strip{position:absolute;top:50px;height:44px;display:flex;gap:2px}
+.strip img{height:44px;object-fit:cover;border-radius:5px;flex:none}
+.txt{position:absolute;top:99px;left:0;height:20px;border-radius:5px;background:var(--a-high);font-size:9.5px;font-weight:700;display:flex;align-items:center;gap:4px;padding:0 7px;white-space:nowrap}
+.ph{position:absolute;left:50%;top:18px;bottom:2px;width:2px;margin-left:-1px;background:var(--a-ink);border-radius:1px;z-index:2}
+.ph::before{content:"";position:absolute;left:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--a-ink)}
+.hint{text-align:center;font-size:11px;color:var(--a-mute);margin-top:6px}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:66px;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px 0;background:var(--a-surf);border-top:1px solid var(--a-line)}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--a-mute)}
+.tabs .ico{width:19px;height:19px}
+
+/* ---------- custom cursor: red dot + ring that follows late (mouse only, never with reduced motion) ---------- */
+.cur,.ring{position:fixed;left:0;top:0;z-index:99;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .2s}
+.cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--red)}
+.ring{width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid var(--ink)}
+.ring.big{border-color:var(--red)}
+html.cc,html.cc a,html.cc button{cursor:none}
+html.cc.in .cur,html.cc.in .ring{opacity:1}
+
+/* ---------- Lenis (smooth scroll) ---------- */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* ---------- mobile: no pin, order copy -> phone -> points ---------- */
+@media (max-width:899px){
+  .stage{height:auto;display:flex;flex-direction:column;padding-top:96px}
+  .copy{position:relative;order:1;left:auto;top:auto;transform:none;width:auto;padding:0 20px}
+  #hero h1{font-size:40px}
+  .sub{font-size:17px;margin-top:16px}
+  .cta{margin-top:22px;gap:12px}
+  .cta .pill{width:100%}
+  .vis{position:relative;order:2;height:720px;margin-top:10px}
+  /* prototype: 36vw with Helvetica */
+  .row span{font-size:29.6vw}
+  .r1{left:-12vw;top:0}
+  .r2{left:14vw;top:600px}
+  .lines.d{display:none}.lines.m{display:block}
+  .pw{top:410px;--k:.8}
+  .chip{display:none}
+  .steps{position:relative;order:3;right:auto;top:auto;transform:none;width:auto;margin:6px 20px 50px}
+  .steps li{font-size:17px;padding:17px 0}
+}
+
+/* ---------- reduced motion: everything already in its end state, nothing pinned (hero.js creates no animation) ---------- */
+html.rm .stage{min-height:100vh;min-height:100svh}
+html.rm .lines line.scroll{stroke-dashoffset:0}
+/* without the scroll parallax s2 would sit on the top rule of the steps list: lift it clear */
+html.rm .lines line.s2{transform:translateY(-9%)}

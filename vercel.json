@@ -1,0 +1,15 @@
+{
+  "outputDirectory": "dist",
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/privacy-policy", "destination": "/privacy.html", "permanent": true },
+    { "source": "/terms-of-use", "destination": "/terms.html", "permanent": true },
+    { "source": "/help", "destination": "/support.html", "permanent": true },
+    { "source": "/delete", "destination": "/delete-data.html", "permanent": true },
+    { "source": "/delete-account", "destination": "/delete-data.html", "permanent": true },
+    { "source": "/credits", "destination": "/licenses.html", "permanent": true },
+    { "source": "/licences", "destination": "/licenses.html", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/invite/:path*", "destination": "/invite.html" }]
+}

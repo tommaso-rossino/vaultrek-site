@@ -1,0 +1,180 @@
+/* Vaultrek site "F Lama": #story (3 pinned steps) and #ultra (giant word cut by the blade), T1448.
+   Layout values come from design/sito-animato/f-lama/index.html (T1414), scroll lengths from T1427: story 300vh, ULTRA 160vh.
+   The base rules are the STILL page (no JS, or reduced motion): steps one under the other, each with its own phone.
+   js/story.js adds html.sa ("story animated") and only then the sections become tall and pinned.
+   Animate transform and opacity only. The one exception is stroke-dashoffset on the red lines. */
+
+/* ---------- story, still layout ---------- */
+#story{min-height:0}
+.spin{position:relative;padding:110px var(--pad-sec) 30px}
+.st{display:grid;grid-template-columns:minmax(0,560px) auto;justify-content:space-evenly;gap:60px;align-items:center;margin-bottom:90px}
+.st .num{display:block;font:900 min(14vw,210px)/.78 var(--big);letter-spacing:-.06em}
+.st .sl{display:block;width:100%;height:14px;margin:22px 0 26px;overflow:visible}
+.st .sl line{stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 1.01;stroke-dashoffset:0}
+.st h3{font:900 min(3.3vw,44px)/1.02 var(--big);letter-spacing:-.035em}
+.st p{margin-top:16px;font-size:18px;line-height:1.5;color:var(--mute)}
+.st .cnt{display:flex;gap:28px;margin-top:26px}
+.st .cnt div{font:900 40px/1 var(--big);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.st .cnt small{display:block;margin-top:8px;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.st p.ex{margin-top:14px;font-size:13px;line-height:1.4}
+.pw2,.sidx{display:none}
+/* one still phone per step (added by story.js) */
+.pc{position:relative;width:250px;height:542px}
+.pc .phone{position:absolute;left:50%;top:50%;margin:-325px 0 0 -150px;--k:.833}
+.pw2 .phone,.pc .phone{width:300px;height:650px}
+
+/* ---------- story, pinned layout (html.sa) ---------- */
+html.sa #story{height:300vh;height:300svh}
+html.sa .spin{height:100vh;height:100svh;overflow:hidden;padding:0}
+html.sa .stx{position:absolute;left:var(--pad-sec);top:50%;transform:translateY(-50%);width:min(450px,calc(50vw - 190px - 6vw));display:grid;z-index:2}
+html.sa .st{grid-area:1/1;display:block;margin:0;opacity:0;transform:translateY(26px);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+html.sa .st.on{opacity:1;transform:none;pointer-events:auto}
+html.sa .st .sl line{stroke-dashoffset:1}
+html.sa .sidx{display:block;position:absolute;right:var(--pad-sec);top:50%;transform:translateY(-50%);width:min(260px,calc(50vw - 190px - 6vw - 20px));list-style:none;z-index:2}
+.sidx li{padding:16px 0;font-size:16px;font-weight:700;color:var(--ink);opacity:.6;transition:opacity .3s}
+.sidx li b{display:block;font:600 12px var(--mono);letter-spacing:.14em;margin-bottom:6px}
+.sidx li.on{opacity:1}
+.sidx .tr{display:block;height:2px;margin-top:12px;background:var(--line);overflow:hidden}
+.sidx .tr i{display:block;height:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0)}
+/* --k and --top are written by story.js on resize (layout, not animation) */
+html.sa .pw2{display:block;position:absolute;left:50%;top:var(--top,50%);width:300px;height:650px;margin:-325px 0 0 -150px;z-index:1}
+
+/* ---------- phone screens ---------- */
+.sc{position:absolute;inset:0;opacity:0;transform:translateY(14px) scale(.985);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.sc.on{opacity:1;transform:none}
+/* screen 1: chat */
+.c-top{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 10px}
+.c-top b{font-size:14px}
+.cb{width:30px;height:30px;border-radius:50%;background:var(--a-raised);display:grid;place-items:center}
+.cb .ico{width:14px;height:14px}
+.sheet{position:absolute;left:0;right:0;top:84px;bottom:0;background:var(--a-surf);border-radius:22px 22px 0 0;display:flex;flex-direction:column;padding:0 12px 14px;box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+.grab{width:30px;height:4px;border-radius:2px;background:var(--a-high);margin:7px auto 4px}
+.sh-h{display:flex;align-items:center;justify-content:space-between;height:32px}
+.sh-h b{font-size:19px;letter-spacing:-.01em}
+.sh-h .cb{width:24px;height:24px}
+.ccard{margin-top:6px;border:1px solid var(--a-line);border-radius:14px;padding:10px}
+.cc-h{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;color:var(--a-mute)}
+.cc-h b{font-size:13px;color:var(--a-ink)}
+.cc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:9px}
+.cc-g div{position:relative;height:64px;border-radius:8px;overflow:hidden;background:var(--a-raised)}
+.cc-g img{width:100%;height:100%;object-fit:cover}
+.cc-g span{position:absolute;left:4px;bottom:4px;padding:2px 5px;border-radius:7px;background:rgba(0,0,0,.6);color:#fff;font-size:8.5px;font-weight:600}
+.cc-g .more{display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--a-mute);border:1px dashed var(--a-ter);background:none}
+.msgs{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.bub{display:flex;align-items:flex-end;gap:6px;max-width:92%}
+.bub .av{width:22px;height:22px;border-radius:50%;background:var(--a-raised);display:grid;place-items:center;flex:none}
+.bub .av .ico{width:11px;height:11px}
+.bub .bt{padding:7px 10px;border-radius:13px;border:1px solid var(--a-line);font-size:11.5px;line-height:1.35}
+.bub.me{align-self:flex-end}
+.bub.me .bt{background:var(--a-ink);color:var(--a-bg);border-color:var(--a-ink)}
+.bub.me,.bub.a2{display:none}
+.sc1.sent .bub.me,.sc1.ans .bub.a2{display:flex;animation:pop .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.inp{display:flex;gap:7px;align-items:flex-end;margin-top:auto}
+.fld{flex:1;min-height:36px;padding:9px 12px;border-radius:18px;background:var(--a-raised);font-size:11.5px;line-height:1.4}
+.fld .phd{color:var(--a-mute)}
+.fld .typed:not(:empty)~.phd{display:none}
+/* the red typing cursor blinks with opacity; it is a mark, not text */
+.caret{display:inline-block;width:1.5px;height:13px;margin:0 0 -2px 1px;background:var(--red);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sc1.sent .caret{display:none}
+.send{position:relative;width:36px;height:36px;border-radius:50%;background:var(--a-raised);display:grid;place-items:center;flex:none}
+/* the ink fill of the send button is a second layer that fades in (the colour itself never animates) */
+.send::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--a-ink);opacity:0;transition:opacity .2s}
+.send .ico{position:relative;width:15px;height:15px}
+.sc1.full .send::before{opacity:1}
+.sc1.full .send .ico{stroke:var(--a-bg)}
+.fmt2{text-align:center;font-size:9.5px;color:var(--a-mute);margin:8px 0}
+.auto{height:40px;border-radius:20px;background:var(--red);color:var(--on-red);display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:700}
+.auto .ico{width:14px;height:14px}
+/* screen 2: first cut. The 8 photos fly from the grid to the timeline (transform only), then the blade cuts them */
+.v2{height:196px}
+.v2 .fr .bl{background-image:none}
+.v2 .badge{position:absolute;left:10px;top:10px;padding:4px 9px;border-radius:9px;background:rgba(0,0,0,.6);color:#fff;font:600 9px var(--mono);letter-spacing:.1em;z-index:2}
+.c2h{display:flex;justify-content:space-between;align-items:baseline;height:36px;padding:10px 12px 0;font-size:11px;color:var(--a-mute)}
+.c2h b{font:800 15px -apple-system,sans-serif;color:var(--a-ink);font-variant-numeric:tabular-nums;margin-right:4px}
+.fly{position:absolute;left:10px;right:10px;top:316px;bottom:0}
+/* a tile is laid out once at its grid size (61x86): story.js only writes translate / rotate / scale on it */
+.tile{position:absolute;left:0;top:0;width:61px;height:86px;border-radius:8px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.18);will-change:transform}
+.tile img{width:100%;height:100%;object-fit:cover}
+.lane{position:absolute;left:0;right:0;top:218px;height:52px;border-radius:9px;border:1px dashed var(--a-line)}
+.wave{position:absolute;left:0;right:0;top:278px;height:24px;display:flex;align-items:flex-end;gap:2px}
+.wave i{flex:1;background:var(--a-ter);border-radius:1px;opacity:.55}
+.ready{position:absolute;left:50%;top:72px;display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:16px;border:1px solid var(--a-line);background:var(--a-surf);font-size:11.5px;font-weight:600;white-space:nowrap;opacity:0;transform:translate(-50%,10px) scale(.95);transition:opacity .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.ready .ico{width:12px;height:12px}
+.ready.on{opacity:1;transform:translate(-50%,0)}
+.tick{position:absolute;top:208px;width:3px;height:98px;margin-left:-1.5px;background:var(--red);border-radius:2px;transform:scaleY(0);transform-origin:50% 0;transition:transform .25s}
+.tick.on{transform:none}
+/* screen 3: refine. Title on the video, then the Film look spreads behind a blade */
+.v3{height:250px}
+.box{position:absolute;left:50%;top:0;height:100%;aspect-ratio:9/16;transform:translateX(-50%);overflow:hidden}
+.box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* reveal with two opposite translations: the window slides in, the photo inside stays where it is */
+.box .fw{position:absolute;inset:0;overflow:hidden;will-change:transform}
+.box .filt{will-change:transform}
+.wipe{position:absolute;left:0;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--red);box-shadow:0 0 12px rgba(207,42,36,.7);opacity:0}
+.ov3{position:absolute;left:0;right:0;top:66%;text-align:center;color:#fff;font:900 15px/1 var(--big);letter-spacing:.02em;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.tl3{position:relative;height:84px;overflow:hidden}
+.strip3{position:absolute;left:8px;top:8px;display:flex;gap:2px}
+.strip3 img{width:38px;height:40px;object-fit:cover;border-radius:5px}
+/* title track: same two-translation reveal, so its width never changes */
+.txt3{position:absolute;left:8px;top:54px;width:140px;height:20px;border-radius:5px;overflow:hidden}
+.txt3 span{display:flex;align-items:center;width:100%;height:100%;padding-left:7px;border-radius:5px;background:var(--a-high);box-shadow:inset 0 0 0 1.5px var(--a-ink);font-size:9.5px;font-weight:700;white-space:nowrap}
+.tl3 .ph{top:4px}
+.looks{position:absolute;left:0;right:0;bottom:66px;height:104px;padding:8px 10px 0;border-top:1px solid var(--a-line);background:var(--a-surf)}
+.looks>b{display:block;font-size:12px;margin-bottom:8px}
+.lks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lk{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9.5px;color:var(--a-mute)}
+.lk span{display:block;width:52px;height:52px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--a-line)}
+.lk img{width:100%;height:100%;object-fit:cover}
+.lk.sel{color:var(--a-ink);font-weight:700}
+.lk.sel span{box-shadow:0 0 0 2px var(--a-ink)}
+.tabs .sel{color:var(--a-ink);font-weight:700}
+
+/* ---------- ULTRA: still layout = blade drawn, halves already apart ---------- */
+#ultra{min-height:0}
+.upin{position:relative;height:80vh;min-height:520px;overflow:hidden}
+.ug,.uh{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+/* prototype: 46vw / 27vw (60vw / 30vw mobile) with Helvetica; Archivo Black is wider */
+.ug span{font:900 40vw/.8 var(--big);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--ghost);white-space:nowrap;will-change:transform}
+/* filled letters: one SVG per half, the word is a clipPath and the photo (h05) one <image> that slides inside it */
+.uw{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.ut{font:900 24vw/1 var(--big);letter-spacing:-.06em;text-anchor:middle}
+.ul,.ui{will-change:transform}
+.uh.top{clip-path:polygon(0 0,100% 0,100% 22%,0 78%);transform:translate3d(-1.2vw,-2vh,0)}
+.uh.bot{clip-path:polygon(0 78%,100% 22%,100% 100%,0 100%);transform:translate3d(1.2vw,2vh,0)}
+/* width and --ua (angle of the screen diagonal) are written by story.js on resize */
+.ublade{position:absolute;left:0;top:78%;width:118%;height:6px;margin-top:-3px;border-radius:3px;background:var(--red);box-shadow:0 0 28px rgba(207,42,36,.55);transform-origin:0 50%;transform:rotate(var(--ua,-19deg));z-index:2}
+.ucap{position:absolute;left:var(--pad-sec);top:16vh;z-index:3;margin:0}
+.ucap2{position:absolute;right:var(--pad-sec);bottom:12vh;z-index:3;max-width:440px;text-align:right;font:900 26px/1.1 var(--big);letter-spacing:-.02em}
+.ucap2 small{display:block;margin-top:12px;font:600 16px/1.45 var(--sans);letter-spacing:0;color:var(--mute)}
+
+/* ---------- ULTRA, pinned (html.sa) ---------- */
+html.sa #ultra{height:160vh;height:160svh}
+html.sa .upin{height:100vh;height:100svh;min-height:0}
+
+/* ---------- mobile ---------- */
+@media (max-width:899px){
+  .spin{padding:80px 20px 10px}
+  .st{grid-template-columns:1fr;justify-items:start;gap:30px}
+  .pc{justify-self:center}
+  .st .num{font-size:66px}
+  .st .sl{height:10px;margin:12px 0 14px}
+  .st h3{font-size:26px}
+  .st p{font-size:15px;margin-top:8px}
+  .st .cnt,.st p.ex{display:none}
+  /* pinned: copy on top, phone centred below (--top and --k from story.js) */
+  html.sa .stx{left:20px;right:20px;top:78px;transform:none;width:auto}
+  html.sa .sidx{display:none}
+  .ucap{left:20px;top:110px}
+  .ucap2{left:20px;right:20px;bottom:90px;max-width:none;text-align:left;font-size:22px}
+  /* still layout is shorter (80vh): keep the caption clear of the low end of the blade */
+  html:not(.sa) .ucap2{bottom:24px}
+  .ut{font-size:27vw}
+  .ug span{font-size:52vw}
+}
+
+/* ---------- reduced motion: nothing pinned, nothing moving; the blocks only fade in (0.3 s, no shift) ---------- */
+html.rm .rv{opacity:0;transition:opacity .3s ease !important}
+html.rm .rv.in{opacity:1}
+html.rm.snap .rv{opacity:1;transition:none !important}

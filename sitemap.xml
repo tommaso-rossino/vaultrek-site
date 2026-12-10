@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://[DOMAIN]/</loc><xhtml:link rel="alternate" hreflang="en" href="https://[DOMAIN]/"/><xhtml:link rel="alternate" hreflang="it" href="https://[DOMAIN]/it/"/><xhtml:link rel="alternate" hreflang="es" href="https://[DOMAIN]/es/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://[DOMAIN]/"/></url>
+  <url><loc>https://[DOMAIN]/it/</loc><xhtml:link rel="alternate" hreflang="en" href="https://[DOMAIN]/"/><xhtml:link rel="alternate" hreflang="it" href="https://[DOMAIN]/it/"/><xhtml:link rel="alternate" hreflang="es" href="https://[DOMAIN]/es/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://[DOMAIN]/"/></url>
+  <url><loc>https://[DOMAIN]/es/</loc><xhtml:link rel="alternate" hreflang="en" href="https://[DOMAIN]/"/><xhtml:link rel="alternate" hreflang="it" href="https://[DOMAIN]/it/"/><xhtml:link rel="alternate" hreflang="es" href="https://[DOMAIN]/es/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://[DOMAIN]/"/></url>
+  <url><loc>https://[DOMAIN]/privacy.html</loc></url>
+  <url><loc>https://[DOMAIN]/terms.html</loc></url>
+  <url><loc>https://[DOMAIN]/support.html</loc></url>
+  <url><loc>https://[DOMAIN]/delete-data.html</loc></url>
+  <url><loc>https://[DOMAIN]/licenses.html</loc></url>
+</urlset>

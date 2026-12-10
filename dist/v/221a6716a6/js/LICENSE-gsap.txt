@@ -1,0 +1,20 @@
+GSAP 3.15.1 (core) and ScrollTrigger: license statements shipped in the npm package.
+ScrollSmoother is NOT used and NOT copied here.
+
+package.json "license" field:
+Standard 'no charge' license: https://gsap.com/standard-license.
+
+Header of dist/gsap.min.js:
+/*!
+ * GSAP 3.15.1
+ * https://gsap.com
+ * 
+ * @license Copyright 2026, GreenSock. All rights reserved.
+ * Subject to the terms at https://gsap.com/standard-license.
+ * @author: Jack Doyle, jack@greensock.com
+ */
+
+README.md:
+(no License section found in README.md)
+
+Full agreement: https://gsap.com/standard-license (to be saved next to this file before going live).

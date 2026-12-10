@@ -1,0 +1,35 @@
+/* Vaultrek site: cinematic chapter (T1567). One stage of 100svh, pinned by js/scroll-sequence.js while the frames play.
+   Colours are the tokens of css/site.css, so light and dark follow prefers-color-scheme with nothing extra.
+   State classes are c-live, c-on and c-ready: .ready and .on are taken by css/story.css.
+   Without JS, with reduced motion or if the engine fails, the page shows the still <img>: no pin, no extra height. */
+
+.cine{position:relative;background:var(--bg);color:var(--ink)}
+main > section.cine{border-top:0} /* a border would add 1 px to the reserved scroll space */
+.cine-pin{position:relative;height:100vh;height:100svh;overflow:hidden;display:flex;justify-content:center;background:var(--bg)}
+
+/* the frame keeps the phone ratio on a wide screen; the canvas and the fallback photo share the same box */
+.cine-still,.cine canvas{position:absolute;top:0;bottom:0;left:50%;height:100%;width:min(100%,calc(100svh * 9 / 16));transform:translateX(-50%)}
+.cine-still{object-fit:cover}
+.cine canvas{display:block}
+@media (max-width:899px){.cine-still,.cine canvas{width:100%}}
+
+/* preloader: sits on the stage, same size as the pin, so taking it away moves nothing */
+.cine-load{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:var(--bg);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.cine.c-on .cine-load{opacity:1;visibility:visible;transition:none}
+.cine-load b{font:600 clamp(40px,6vw,88px)/1 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cine-load progress{appearance:none;-webkit-appearance:none;display:block;width:min(240px,50vw);height:3px;border:0;border-radius:2px;overflow:hidden;background:var(--line);color:var(--red)}
+.cine-load progress::-webkit-progress-bar{background:var(--line)}
+.cine-load progress::-webkit-progress-value{background:var(--red)}
+.cine-load progress::-moz-progress-bar{background:var(--red)}
+.cine.c-on.c-ready .cine-load{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
+
+/* the scroll space of the pin (end "+=300%") is reserved before the engine starts, so the pin appearing moves nothing below */
+.cine.c-live{min-height:calc(100svh + 300svh)}
+.rm .cine.c-live{min-height:0}
+@media (prefers-reduced-motion:reduce){.cine.c-live{min-height:0}}
+@media (prefers-reduced-motion:reduce){.cine.c-on.c-ready .cine-load{transition:none}}
+.rm .cine.c-on.c-ready .cine-load,.snap .cine.c-on.c-ready .cine-load{transition:none}
+/* reduced motion has no fade to wait for: a hidden preloader leaves the layout, so its "0%" is not invisible text */
+.rm .cine:not(.c-on) .cine-load,.rm .cine.c-ready .cine-load{display:none}
+@media (prefers-reduced-motion:reduce){.cine:not(.c-on) .cine-load,.cine.c-ready .cine-load{display:none}}
