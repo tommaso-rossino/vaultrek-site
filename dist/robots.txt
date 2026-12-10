@@ -1,3 +1,7 @@
-# Preview: nothing here may be listed (SITE_INDEXABLE=false).
+# Only the pages Meta/Apple must read are open; the rest stays closed for now.
 User-agent: *
+Allow: /privacy.html
+Allow: /delete-data.html
+Allow: /terms.html
+Allow: /support.html
 Disallow: /
