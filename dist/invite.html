@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- The address carries the invite token: it is never sent as a referrer (keep this line before any download). -->
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Brand invite – Vaultrek</title>
@@ -10,11 +9,10 @@
   <meta name="description" content="Open your invite to a brand in the Vaultrek iPhone app.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f4f5f8">
-  <!-- Served at /invite/<token> (see _redirects): every address starts with "/". -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/v/221a6716a6/css/legal.css">
+  <link rel="stylesheet" href="/v/7e6dc5e652/css/legal.css">
   <style>
     /* This page is always light (approved mockup): the light tokens of legal.css, whatever the system says. */
     :root{color-scheme:light;--bg:#f4f5f8;--ink:#111218;--mute:#545966;--line:#d5d8e0;--ghost:#d5d8e0;--surf:#ffffff}
@@ -91,10 +89,6 @@
   </footer>
 
   <script>
-/* Vaultrek site: the one place for values that change at launch (T1450).
-   DOWNLOAD_URL: leave it empty until the app is on the App Store. With an https address here, every main button
-   (hero, pricing, banner, footer) opens it and says "Download Vaultrek", and the "Coming soon" notes go away.
-   Without it the buttons say "Coming soon" and only scroll to the #download banner. */
 window.VAULTREK_CONFIG = {
   DOWNLOAD_URL: ''
 };

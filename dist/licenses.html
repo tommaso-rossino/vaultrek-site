@@ -28,13 +28,10 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="v/221a6716a6/css/legal.css">
-  <!-- #reduced or #snap in the address = no motion (proof photos); the system setting is handled in the css -->
+  <link rel="stylesheet" href="v/7e6dc5e652/css/legal.css">
   <script>if(/(?:#|,)(?:reduced|snap)\b/.test(location.hash))document.documentElement.classList.add("rm")</script>
 </head>
 <body>
-  <!-- Header and footer are the ones of the home page (index.html), with the links written from this page.
-       The three tables between licenses:start and licenses:end are written by tools/make-licenses.mjs (T1574). -->
   <a class="skip" href="#content">Skip to content</a>
 
   <header id="top">
@@ -48,42 +45,87 @@
   </header>
 
   <main class="credits">
-  <!-- lang-note:start (written by tools/build-lang.py, T1455): one hidden line per language; the script shows the one of the language chosen on the home page and points the Home links to that home page. No redirect. -->
   <div class="wrap"><p class="langnote" lang="it" hidden style="margin:0 auto 8px;padding:12px 16px;border-radius:var(--radius-sm);background:var(--surface-raised);color:var(--text)">Questa pagina è disponibile solo in inglese. <a href="it/">Torna al sito in italiano</a></p></div>
   <div class="wrap"><p class="langnote" lang="es" hidden style="margin:0 auto 8px;padding:12px 16px;border-radius:var(--radius-sm);background:var(--surface-raised);color:var(--text)">Esta página solo está disponible en inglés. <a href="es/">Volver al sitio en español</a></p></div>
   <script>(function(){try{var l=localStorage.getItem("vaultrek-lang");if(!/^(?:it|es)$/.test(l))return;var n=document.querySelector('.langnote[lang="'+l+'"]');if(!n)return;n.hidden=false;[].forEach.call(document.querySelectorAll('a[href="index.html"]'),function(a){a.href=l+"/"})}catch(e){}})()</script>
-  <!-- lang-note:end -->
     <section id="content" tabindex="-1" class="prose wrap" aria-labelledby="licenses-title">
       <h1 id="licenses-title">Credits &amp; licenses</h1>
-      <p class="intro">Our website is built with two open libraries, three open fonts and photos from Unsplash. Here is each one, with who made it and the license we use it under.</p>
+      <p class="intro">Our website is built with two open libraries, three open fonts and photos from Unsplash. The app also bundles a set of fonts, listed in the Fonts section. Here is each one, with who made it and the license we use it under.</p>
 
       <nav class="toc" aria-label="On this page">
         <ul>
           <li><a href="#libraries">Code libraries</a></li>
           <li><a href="#fonts">Fonts</a></li>
+          <li><a href="#app-fonts">Fonts bundled with the app</a></li>
           <li><a href="#photos">Photos</a></li>
         </ul>
       </nav>
 
-<!-- licenses:start (written by tools/make-licenses.mjs, T1574): do not edit by hand -->
 <h2 id="libraries">Code libraries</h2>
 <p>These libraries are in the files our site sends to your browser. We serve them from our own site, with their copyright notices kept as they are. Everything else in our code is written by us.</p>
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Library</th><th scope="col">Files on this site</th><th scope="col">Copyright</th><th scope="col">License</th></tr></thead>
 <tbody>
-<tr><td><a href="https://gsap.com">GSAP</a> 3.15.1</td><td><code>gsap.min.js</code> <code>ScrollTrigger.min.js</code></td><td>Copyright 2026, GreenSock</td><td><a href="v/221a6716a6/js/LICENSE-gsap-standard.txt">Standard “No Charge” GSAP License</a></td></tr>
-<tr><td><a href="https://github.com/darkroomengineering/lenis">Lenis</a> 1.3.27</td><td><code>lenis.min.js</code></td><td>Copyright 2024 darkroom.engineering</td><td><a href="v/221a6716a6/js/LICENSE-lenis.txt">MIT License</a></td></tr>
+<tr><td><a href="https://gsap.com">GSAP</a> 3.15.1</td><td><code>gsap.min.js</code> <code>ScrollTrigger.min.js</code></td><td>Copyright 2026, GreenSock</td><td><a href="v/7e6dc5e652/js/LICENSE-gsap-standard.txt">Standard “No Charge” GSAP License</a></td></tr>
+<tr><td><a href="https://github.com/darkroomengineering/lenis">Lenis</a> 1.3.27</td><td><code>lenis.min.js</code></td><td>Copyright 2024 darkroom.engineering</td><td><a href="v/7e6dc5e652/js/LICENSE-lenis.txt">MIT License</a></td></tr>
 </tbody></table></div>
-<p><strong>About GSAP.</strong> GSAP is made by GreenSock, part of Webflow. It is free to use under the Standard “No Charge” GSAP License. We keep the <a href="v/221a6716a6/js/LICENSE-gsap-standard.txt">full text</a> we rely on next to the code: it is the version effective from 30 April 2025, saved from <a href="https://gsap.com/standard-license/">gsap.com</a> on 19 November 2026. We use the GSAP core and ScrollTrigger only, to animate this page as you scroll. No other GSAP plugin is on this site.</p>
+<p><strong>About GSAP.</strong> GSAP is made by GreenSock, part of Webflow. It is free to use under the Standard “No Charge” GSAP License. We keep the <a href="v/7e6dc5e652/js/LICENSE-gsap-standard.txt">full text</a> we rely on next to the code: it is the version effective from 30 April 2025, saved from <a href="https://gsap.com/standard-license/">gsap.com</a> on 19 November 2026. We use the GSAP core and ScrollTrigger only, to animate this page as you scroll. No other GSAP plugin is on this site.</p>
 <h2 id="fonts">Fonts</h2>
-<p>The three typefaces are served from our own site. Each one is licensed under the SIL Open Font License, Version 1.1. The link opens the full license text that comes with the font.</p>
+<p>The three typefaces of this website are served from our own site. Each one is licensed under the SIL Open Font License, Version 1.1. The link opens the full license text that comes with the font.</p>
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Font</th><th scope="col">File</th><th scope="col">Copyright</th><th scope="col">License</th></tr></thead>
 <tbody>
-<tr><td><a href="https://github.com/Omnibus-Type/ArchivoBlack">Archivo Black</a></td><td><code>archivo-black-latin.woff2</code></td><td>Copyright 2017 The Archivo Black Project Authors</td><td><a href="v/221a6716a6/fonts/OFL-ArchivoBlack.txt">SIL Open Font License 1.1</a></td></tr>
-<tr><td><a href="https://github.com/rsms/inter">Inter</a></td><td><code>inter-latin-var.woff2</code></td><td>Copyright 2020 The Inter Project Authors</td><td><a href="v/221a6716a6/fonts/OFL-Inter.txt">SIL Open Font License 1.1</a></td></tr>
-<tr><td><a href="https://github.com/JetBrains/JetBrainsMono">JetBrains Mono</a></td><td><code>jetbrains-mono-latin-var.woff2</code></td><td>Copyright 2020 The JetBrains Mono Project Authors</td><td><a href="v/221a6716a6/fonts/OFL-JetBrainsMono.txt">SIL Open Font License 1.1</a></td></tr>
+<tr><td><a href="https://github.com/Omnibus-Type/ArchivoBlack">Archivo Black</a></td><td><code>archivo-black-latin.woff2</code></td><td>Copyright 2017 The Archivo Black Project Authors</td><td><a href="v/7e6dc5e652/fonts/OFL-ArchivoBlack.txt">SIL Open Font License 1.1</a></td></tr>
+<tr><td><a href="https://github.com/rsms/inter">Inter</a></td><td><code>inter-latin-var.woff2</code></td><td>Copyright 2020 The Inter Project Authors</td><td><a href="v/7e6dc5e652/fonts/OFL-Inter.txt">SIL Open Font License 1.1</a></td></tr>
+<tr><td><a href="https://github.com/JetBrains/JetBrainsMono">JetBrains Mono</a></td><td><code>jetbrains-mono-latin-var.woff2</code></td><td>Copyright 2020 The JetBrains Mono Project Authors</td><td><a href="v/7e6dc5e652/fonts/OFL-JetBrainsMono.txt">SIL Open Font License 1.1</a></td></tr>
 </tbody></table></div>
+<h3 id="app-fonts">Fonts bundled with the app</h3>
+<p>The app includes 40 typefaces. 38 are licensed under the SIL Open Font License, Version 1.1 and 2 under the Apache License, Version 2.0, as the table shows. Each link opens the official page of the font.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Font</th><th scope="col">Author</th><th scope="col">License</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/jpt/barlow">Barlow Condensed</a></td><td>The Barlow Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/anton">Anton</a></td><td>The Anton Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/bebasneue">Bebas Neue</a></td><td>Dharma Type</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/pacifico">Pacifico</a></td><td>The Pacifico Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/lobster">Lobster</a></td><td>The Lobster Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/dmserifdisplay">DM Serif Display</a></td><td>Adobe</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/crimsontext">Crimson Text</a></td><td>The Crimson Text Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/apache/permanentmarker">Permanent Marker</a></td><td>Font Diner</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/patrickhand">Patrick Hand</a></td><td>Patrick Wagesreiter</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/bungee">Bungee</a></td><td>The Bungee Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/righteous">Righteous</a></td><td>Brian J. Bonislawsky DBA Astigmatic (AOETI)</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/spacemono">Space Mono</a></td><td>The Space Mono Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/courierprime">Courier Prime</a></td><td>The Courier Prime Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/fjallaone">Fjalla One</a></td><td>The Fjalla One Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/archivoblack">Archivo Black</a></td><td>The Archivo Black Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/sairacondensed">Saira Condensed</a></td><td>The Saira Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/spectral">Spectral</a></td><td>The Spectral Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/prata">Prata</a></td><td>The Prata Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/gildadisplay">Gilda Display</a></td><td>The Gilda Display Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/greatvibes">Great Vibes</a></td><td>The Great Vibes Pro Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/apache/yellowtail">Yellowtail</a></td><td>Astigmatic (Brian J. Bonislawsky)</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/shadowsintolight">Shadows Into Light</a></td><td>Kimberly Geswein</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/amaticsc">Amatic SC</a></td><td>The Amatic SC Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/alfaslabone">Alfa Slab One</a></td><td>The Alfa Slab One Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/abrilfatface">Abril Fatface</a></td><td>TypeTogether</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/firamono">Fira Mono</a></td><td>The Mozilla Corporation and Telefonica S.A</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/anonymouspro">Anonymous Pro</a></td><td>Mark Simonson</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/rye">Rye</a></td><td>Sorkin Type Co</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/monoton">Monoton</a></td><td>vernon adams</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/audiowide">Audiowide</a></td><td>Brian J. Bonislawsky DBA Astigmatic (AOETI)</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/pressstart2p">Press Start 2P</a></td><td>The Press Start 2P Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/indieflower">Indie Flower</a></td><td>The Indie Flower Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/architectsdaughter">Architects Daughter</a></td><td>Kimberly Geswein</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/gloriahallelujah">Gloria Hallelujah</a></td><td>Kimberly Geswein</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/kalam">Kalam</a></td><td>Indian Type Foundry</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/dmmono">DM Mono</a></td><td>The DM Mono Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/playball">Playball</a></td><td>The Playball Project Authors</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/kaushanscript">Kaushan Script</a></td><td>Pablo Impallari</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/parisienne">Parisienne</a></td><td>Brian J. Bonislawsky DBA Astigmatic (AOETI)</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td><a href="https://github.com/google/fonts/tree/main/ofl/sacramento">Sacramento</a></td><td>Brian J. Bonislawsky DBA Astigmatic (AOETI)</td><td>SIL Open Font License 1.1</td></tr>
+</tbody></table></div>
+<p><strong>About the SIL Open Font License.</strong> Fonts under this license may be used, studied, copied and shared, including inside apps and videos, but the fonts themselves may not be sold on their own. The license travels with the font files. Read the <a href="https://openfontlicense.org/open-font-license-official-text/">full text of the SIL Open Font License, Version 1.1</a>.</p>
 <h2 id="photos">Photos</h2>
 <p>The example clips on our home page are cropped, colour-graded copies of 16 photos from Unsplash, used under the <a href="https://unsplash.com/license">Unsplash License</a>. The license does not require credit, but we credit the photographers anyway. We saved a copy of each photo’s license page on 17 November 2026. The other images on this site are made by us, some of them from these photos.</p>
 <div class="table-scroll"><table>
@@ -106,7 +148,6 @@
 <tr><td><a href="https://unsplash.com/photos/dog-jumping-on-lawn-during-daytime-VQJXJ4IaU_o">Dog jumping on lawn during daytime</a></td><td>Ron Fung</td><td>Unsplash License</td></tr>
 <tr><td><a href="https://unsplash.com/photos/dogs-playing-in-a-shallow-water-park-with-people-watching-nPhV6BZt9Ks">Dogs playing in a shallow water park with people watching</a></td><td>Judy Beth Morris</td><td>Unsplash License</td></tr>
 </tbody></table></div>
-<!-- licenses:end -->
 
       <h2 id="questions">Questions</h2>
       <p>This page is about the website. If you think something here is wrong or missing credit, please <a href="support.html#contact">contact us</a> and we will fix it.</p>

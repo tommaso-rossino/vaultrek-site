@@ -76,6 +76,7 @@ main{padding:150px 0 120px}
 .prose p,.prose ul,.prose ol,.prose blockquote,.prose .table-scroll{margin:0 0 18px}
 .prose ul,.prose ol{padding-left:1.3em}
 .prose li{margin-bottom:8px}
+.prose p,.prose li,.prose td,.prose th,.prose blockquote,.prose em,.prose strong{overflow-wrap:anywhere}
 .prose li::marker{color:var(--mute);font-weight:600}
 .prose strong{font-weight:700}
 .prose .intro{font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:var(--mute);margin-bottom:30px}
@@ -154,6 +155,13 @@ main{padding:104px 0 80px}
 .faq summary .q{grid-column:1}
 .faq .read-time{grid-column:1;grid-row:2}
 .faq summary::after{grid-column:2;grid-row:1 / span 2;align-self:center}
+}
+@media (max-width:374px){
+header{gap:8px}
+.brand{gap:7px;font-size:16px}.brand svg{width:22px;height:22px}
+header nav.lang{gap:0}
+.lang a,.lang b{min-width:24px}
+header .pill.sm{flex-shrink:0;padding:0 12px;font-size:14px}
 }
 @keyframes legal-in{from{opacity:0;transform:translateY(14px)}}
 @keyframes nf-blade{from{clip-path:polygon(0 calc(80% - 3px),0 calc(80% - 3px),0 calc(80% + 3px),0 calc(80% + 3px))}}
